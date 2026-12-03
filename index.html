@@ -2,223 +2,888 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Imura – Finanzen, Depot & Immobilien in einer App</title>
-<meta name="description" content="Konten, Aktien & ETFs, Immobilien mit Mietern und Verträge in einer App. Verschlüsselt, ohne Werbung, ohne Anmeldung. Für Windows.">
-<meta property="og:title" content="Imura – Dein ganzes Vermögen. Eine App.">
-<meta property="og:description" content="Konten, Depot, Immobilien und Verträge an einem Ort – verschlüsselt auf deinem Gerät.">
-<meta property="og:image" content="bilder/1_uebersicht.png">
-<meta property="og:type" content="website">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Imura – Dein Geld. Endlich verstanden.</title>
+<meta name="description" content="Imura bringt Konten, Depot, Immobilien und Verträge an einen Ort – verständlich und verschlüsselt auf deinem Gerät. Kostenlos für Windows.">
+<meta name="theme-color" content="#0C0D0F">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="apple-touch-icon" href="logo-512.png">
+<meta property="og:title" content="Imura – Dein Geld. Endlich verstanden.">
+<meta property="og:description" content="Imura bringt Konten, Depot, Immobilien und Verträge an einen Ort – verständlich und verschlüsselt auf deinem Gerät. Kostenlos für Windows.">
+<meta property="og:image" content="logo-512.png">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="fonts.css">
 <style>
-/* Entwurf der Produkt-Website für Imura im Stil der App (dunkelgrün, Gold-Akzent) */
-:root{--bg:#0B1411;--surface:#14211C;--surface2:#1C2D27;--ink:#E8EFEB;--muted:#8FA39A;--line:#243630;--brand:#5FBF9F;--gold:#E0A441;--steel:#7FA8D1;--neg:#E8806A;--display:"Bricolage Grotesque",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;color-scheme:dark}
+/* Layout: mehrseitige Website (Start, Funktionen, Preise, Über Imura) per #-Navigation; durchgehend dunkles Graphit mit Silber als einzigem Glanz. Bewusst nur ein Look (dunkel). */
+:root{
+  --bg:#0C0D0F;--bg2:#121417;--surface:#16181C;--surface2:#1D2025;--line:#2A2E34;
+  --ink:#ECEEF1;--muted:#9AA1AA;--dim:#6B727C;
+  --silber:linear-gradient(135deg,#F7F8FA 0%,#B9BEC5 38%,#EEF0F2 58%,#8C939C 100%);
+  --pos:#5FC79B;--neg:#E8806A;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;
+  color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;margin:0}
 a{color:inherit}
-.w{max-width:1160px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-nav{position:sticky;top:0;z-index:10;background:rgba(11,20,17,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .w{display:flex;align-items:center;gap:22px;height:64px}
-.logo{font-family:var(--display);font-weight:800;font-size:22px;text-decoration:none}.logo span{color:var(--gold)}
-nav .links{display:flex;gap:20px;margin-left:auto;font-size:14.5px}
-nav .links a{text-decoration:none;color:var(--muted)}nav .links a:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:600;border:0;background:var(--brand);color:#06130E;border-radius:12px;padding:12px 20px;text-decoration:none;cursor:pointer}
-.btn.g{background:var(--surface2);color:var(--ink)}
-.btn.s{padding:9px 15px;font-size:14px}
-h1,h2,h3{font-family:var(--display);margin:0;line-height:1.08}
-h1{font-size:clamp(40px,6vw,68px);font-weight:800;letter-spacing:-.02em}
-h2{font-size:clamp(30px,4vw,44px);font-weight:800;letter-spacing:-.01em}
-h3{font-size:21px}
+.w{max-width:1160px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(42px,7vw,88px);font-weight:800;letter-spacing:-.03em}
+h2{font-size:clamp(30px,4.4vw,52px);font-weight:700;letter-spacing:-.02em}
+h3{font-size:21px;font-weight:600}
+p{margin:0}
 .muted{color:var(--muted)}
-.hero{padding:80px 0 40px;display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
-.pill{display:inline-flex;gap:8px;align-items:center;background:var(--surface2);border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:13px;font-weight:600;margin-bottom:22px}
-.pill i{width:8px;height:8px;border-radius:50%;background:var(--brand)}
-.hero p.lead{font-size:19px;color:var(--muted);max-width:520px;margin:20px 0 28px}
-.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
-.trust{display:flex;gap:20px;flex-wrap:wrap;margin-top:26px;font-size:13.5px;color:var(--muted)}
-.trust b{color:var(--ink)}
-/* App-Mockup */
-.mock{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 40px 80px -40px #000,0 0 0 8px rgba(95,191,159,.05);transform:perspective(1400px) rotateY(-6deg) rotateX(2deg)}
-.mtop{display:flex;justify-content:space-between;align-items:baseline}
-.mbig{font-family:var(--display);font-size:38px;font-weight:800}
-.mchart{height:120px;margin:10px 0 14px}
-.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.mk{background:var(--surface2);border-radius:12px;padding:10px 12px}.mk span{font-size:11px;color:var(--muted);display:block}.mk b{font-family:var(--display);font-size:18px}
-section{padding:70px 0}
-.kopf{max-width:640px;margin-bottom:36px}.kopf p{color:var(--muted);font-size:17px;margin:12px 0 0}
-.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.f{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;display:grid;gap:8px;align-content:start;transition:transform .2s,border-color .2s}
-.f:hover{transform:translateY(-3px);border-color:#2f4a40}
-.f .ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:21px;margin-bottom:6px}
-.f p{margin:0;color:var(--muted);font-size:15px}
-.f ul{margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:14px}
-.band{background:linear-gradient(135deg,#17302a,#0f1d18);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
-.check{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
-.check li{display:flex;gap:12px}.check li::before{content:"✓";color:var(--brand);font-weight:800}
-.sicher{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.sicher div{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:16px}
-.sicher b{display:block;margin-bottom:4px}
-.preise{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
-.p{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:12px}
-.p.top{border:2px solid var(--brand);position:relative}
-.p.top::before{content:"Beliebt";position:absolute;top:-12px;left:24px;background:var(--brand);color:#06130E;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px}
-.preis{font-family:var(--display);font-size:42px;font-weight:800}.preis small{font-size:16px;color:var(--muted);font-weight:500}
-.p ul{list-style:none;padding:0;margin:4px 0 8px;display:grid;gap:8px;font-size:14.5px;flex:1}
-.p li::before{content:"✓  ";color:var(--brand);font-weight:800}
-.p li.nein{color:var(--muted)}.p li.nein::before{content:"–  ";color:var(--muted)}
-.faq details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:10px}
-.faq summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between}
-.faq summary::after{content:"+";color:var(--brand);font-size:20px;line-height:1}
-.faq details[open] summary::after{content:"–"}
-.faq p{color:var(--muted);margin:10px 0 0}
-.dl{text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:56px 24px}
-.dl .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
-footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--muted);font-size:14px}
-footer .w{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
-footer a{text-decoration:none}footer a:hover{color:var(--ink)}
-.rein{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}.rein.an{opacity:1;transform:none}
-@media (max-width:900px){.hero,.split{grid-template-columns:1fr}.feat,.preise{grid-template-columns:1fr}.mock{transform:none}nav .links{display:none}.sicher{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}.rein{opacity:1;transform:none}html{scroll-behavior:auto}}
-.galerie{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.galerie figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.galerie img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--surface2)}
-.galerie figcaption{padding:10px 14px;font-size:14px;color:var(--muted)}
-@media (max-width:900px){.galerie{grid-template-columns:1fr}}
-/* Fehlende Bilder ausblenden */
-.galerie figure.fehlt{display:none}
+.metal{background:var(--silber);-webkit-background-clip:text;background-clip:text;color:transparent}
+.glanz{background:linear-gradient(110deg,#8C939C 20%,#F7F8FA 40%,#B9BEC5 55%,#8C939C 75%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:glanz 6s ease-in-out infinite}
+@keyframes glanz{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+.eyebrow{font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+:focus-visible{outline:2px solid #C9CED5;outline-offset:3px;border-radius:6px}
+
+/* Navigation */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(12,13,15,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:#0C0D0F}
+nav .w{display:flex;align-items:center;gap:18px;height:64px;max-width:none;padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:max(28px,env(safe-area-inset-right,0px))}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:300;font-size:22px;letter-spacing:.16em}
+.logo svg{flex:none}
+.links{display:flex;gap:4px;margin-left:auto}
+.links a{text-decoration:none;font-size:14.5px;font-weight:500;color:var(--muted);padding:8px 14px;border-radius:99px;transition:color .2s,background .2s}
+.links a:hover{color:var(--ink)}
+.links a[aria-current="page"]{color:var(--ink);background:var(--surface2)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:12px;padding:12px 20px;font:inherit;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn.s{background:var(--silber);color:#121417;box-shadow:0 10px 30px -12px rgba(201,206,213,.45)}
+.btn.s:hover{transform:translateY(-2px);box-shadow:0 16px 36px -12px rgba(201,206,213,.6)}
+.btn.g{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+.btn.g:hover{border-color:#4A5058}
+.btn.klein{padding:9px 16px;font-size:14px}
+@media (max-width:820px){.links{display:none}nav .btn{margin-left:auto}}
+.mobilnav{display:none}
+@media (max-width:820px){.mobilnav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:20;background:rgba(18,20,23,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:8px max(12px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-right,0px));justify-content:space-around}
+.mobilnav a{font-size:13px;text-decoration:none;color:var(--muted);padding:6px 10px;border-radius:10px}.mobilnav a[aria-current="page"]{color:var(--ink);background:var(--surface2)}body{padding-bottom:70px}}
+
+/* Seitenwechsel */
+.seite{display:none}
+.seite.an{display:block;animation:seitein .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes seitein{from{opacity:.001;transform:translateY(16px)}}
+.rein{animation:rein .8s cubic-bezier(.2,.8,.2,1) both}
+.rein.d1{animation-delay:.08s}.rein.d2{animation-delay:.16s}.rein.d3{animation-delay:.24s}.rein.d4{animation-delay:.32s}
+@keyframes rein{from{opacity:.001;transform:translateY(22px)}}
+section{padding-block:clamp(64px,9vw,120px)}
+.kopf{display:grid;gap:14px;max-width:720px;margin-bottom:44px}
+.kopf p{font-size:18px;color:var(--muted)}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;padding-block:clamp(56px,8vw,110px) 40px}
+.hero::before{content:"";position:absolute;inset:-30% -10% auto;height:120%;background:radial-gradient(ellipse at 70% 30%,rgba(201,206,213,.13),transparent 55%),radial-gradient(ellipse at 15% 80%,rgba(140,147,156,.08),transparent 50%);pointer-events:none}
+.hero .w{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.hero p.lead{font-size:clamp(18px,2vw,21px);color:var(--muted);max-width:540px;margin:24px 0 32px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.vertrauen{display:flex;gap:22px;flex-wrap:wrap;margin-top:30px;font-size:14px;color:var(--muted)}
+.vertrauen b{color:var(--ink);font-weight:600}
+@media (max-width:900px){.hero .w{grid-template-columns:1fr}}
+
+/* App-Fenster */
+.fenster{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 50px 100px -40px #000,0 0 0 1px rgba(255,255,255,.03) inset;transform:perspective(1600px) rotateY(-8deg) rotateX(3deg);transition:transform .6s cubic-bezier(.2,.8,.2,1);animation:schweben 7s ease-in-out infinite}
+.fenster:hover{transform:perspective(1600px) rotateY(-2deg) rotateX(1deg)}
+@keyframes schweben{50%{translate:0 -10px}}
+@media (max-width:900px){.fenster{transform:none}}
+.fenster .punkte{display:flex;gap:6px;margin-bottom:12px}.fenster .punkte i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.b{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:2px;min-width:0}
+.b span{font-size:11px;color:var(--muted)}
+.b b{font-family:var(--display);font-size:17px;font-variant-numeric:tabular-nums}
+.b.gross{grid-column:span 2;grid-row:span 2;background:var(--silber);border:0;color:#16181C}
+.b.gross span{color:#3A4048}
+.b.gross b{font-size:28px}
+.b.breit{grid-column:span 2}
+.b svg{width:100%;height:60px;margin-top:auto}
+.b svg path{fill:none;stroke:#16181C;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:500;stroke-dashoffset:500;animation:zeichnen 1.8s .6s ease-out forwards}
+@keyframes zeichnen{to{stroke-dashoffset:0}}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--neg);margin-right:5px;animation:puls 1.8s infinite}
+@keyframes puls{0%{box-shadow:0 0 0 0 rgba(232,128,106,.6)}70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
+
+/* Laufband */
+.band{border-block:1px solid var(--line);overflow:hidden;padding-block:18px;background:var(--bg2)}
+.band .lauf{display:flex;gap:46px;width:max-content;animation:lauf 38s linear infinite;font-family:var(--display);font-size:20px;color:var(--dim)}
+.band .lauf span::before{content:"◆";margin-right:46px;color:#3A4048;font-size:12px;vertical-align:3px}
+@keyframes lauf{to{transform:translateX(-50%)}}
+
+/* Karten-Raster */
+.raster{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.karte{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px;display:grid;gap:12px;align-content:start;transition:transform .3s,border-color .3s}
+.karte:hover{transform:translateY(-4px);border-color:#4A5058}
+.karte .ic{width:46px;height:46px;border-radius:14px;background:var(--surface2);display:grid;place-items:center}
+.karte .ic svg{width:22px;height:22px;stroke:#C9CED5;fill:none;stroke-width:1.8}
+.karte p{color:var(--muted);font-size:15px}
+.karte ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:14.5px}
+.karte li{display:flex;gap:10px}.karte li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--silber);margin-top:9px;flex:none}
+
+/* Zahlen */
+.zahlen{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.zahl{border-left:1px solid var(--line);padding:4px 0 4px 22px}
+.zahl b{display:block;font-family:var(--display);font-size:clamp(38px,5vw,58px);font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.zahl span{color:var(--muted);font-size:15px}
+
+/* Funktionen: Reiter */
+.reiter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.reiter button{border:1px solid var(--line);background:transparent;color:var(--muted);font:inherit;font-weight:600;font-size:14.5px;padding:10px 18px;border-radius:99px;cursor:pointer;transition:all .2s}
+.reiter button[aria-selected="true"]{background:var(--silber);color:#16181C;border-color:transparent}
+.panel{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center}
+.panel[hidden]{display:none}
+.panel:not([hidden]){animation:seitein .45s cubic-bezier(.2,.8,.2,1)}
+.panel .text{display:grid;gap:16px}
+.panel .text p{color:var(--muted);font-size:17px}
+.liste{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.liste li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px}
+.liste li::before{content:"✓";color:#C9CED5;font-weight:700}
+.vorschau{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;gap:10px}
+.zeile{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;background:var(--bg2);font-size:14.5px}
+.zeile b{font-variant-numeric:tabular-nums}
+.pos{color:var(--pos)}.neg{color:var(--neg)}
+@media (max-width:860px){.panel{grid-template-columns:1fr}}
+
+/* Preise */
+.preise{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:stretch}
+.preis{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:28px;display:grid;gap:16px;align-content:start;position:relative}
+.preis.top{border:0;background:linear-gradient(var(--surface),var(--surface)) padding-box,var(--silber) border-box;border:1.5px solid transparent}
+.preis .badge{position:absolute;top:-12px;left:24px;background:var(--silber);color:#16181C;font-size:12px;font-weight:700;padding:3px 12px;border-radius:99px}
+.preis .betrag{font-family:var(--display);font-size:46px;font-weight:700;letter-spacing:-.02em;line-height:1}
+.preis .betrag small{font-size:16px;color:var(--muted);font-weight:500;letter-spacing:0}
+.preis ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:15px}
+.preis li{display:flex;gap:10px}.preis li::before{content:"✓";color:#C9CED5;font-weight:700}
+.preis .btn{justify-content:center}
+@media (max-width:1100px){.preise{grid-template-columns:repeat(2,1fr)}}@media (max-width:640px){.preise{grid-template-columns:1fr}}
+.kommend{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:16px}
+.kommt{border:1.5px dashed #3A4048;border-radius:22px;padding:28px;display:grid;gap:12px;background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(255,255,255,.012) 14px 28px)}
+.kommt .status{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#C9CED5;border:1px solid #3A4048;border-radius:99px;padding:4px 12px;justify-self:start}
+.kommt .status i{width:7px;height:7px;border-radius:50%;background:#C9CED5;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+.kommt p{color:var(--muted)}
+@media (max-width:760px){.kommend{grid-template-columns:1fr}}
+.faq{display:grid;gap:10px;max-width:820px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 22px}
+summary{cursor:pointer;font-weight:600;font-size:16px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;line-height:1;color:var(--muted);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);margin-top:10px}
+
+/* Über */
+.geschichte{display:grid;grid-template-columns:1fr 1.3fr;gap:56px;align-items:start}
+.geschichte .text{display:grid;gap:18px;font-size:17.5px;color:#C8CCD2}
+.geschichte .text p:first-child::first-letter{font-family:var(--display);font-size:64px;float:left;line-height:.9;margin:6px 10px 0 0;background:var(--silber);-webkit-background-clip:text;background-clip:text;color:transparent}
+.entwurf{display:inline-block;font-size:12px;font-weight:600;color:#E0A441;border:1px dashed #6B5A2E;border-radius:8px;padding:3px 10px}
+.zeit{position:relative;display:grid;gap:26px;padding-left:28px}
+.zeit::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:linear-gradient(#C9CED5,#2A2E34)}
+.zeit div{position:relative;display:grid;gap:4px}
+.zeit div::before{content:"";position:absolute;left:-28px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid #C9CED5}
+.zeit b{font-family:var(--display);font-size:18px}
+.zeit span{font-size:13px;color:var(--dim);font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.zeit p{color:var(--muted);font-size:15px}
+@media (max-width:900px){.geschichte{grid-template-columns:1fr}}
+.prinzipien{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.prinzip{padding:28px;border-radius:20px;background:var(--surface);border:1px solid var(--line);display:grid;gap:10px}
+.prinzip .nr{font-family:var(--display);font-size:44px;font-weight:300}
+.prinzip p{color:var(--muted);font-size:15px}
+.jugend{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:clamp(26px,5vw,56px);position:relative;overflow:hidden}
+.jugend::after{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(201,206,213,.12),transparent 65%)}
+.jugend .text{display:grid;gap:16px;position:relative}
+.jugend .text p{color:var(--muted);font-size:17px}
+.lernen{display:grid;gap:10px;position:relative}
+.lern{display:flex;gap:14px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.lern .n{width:34px;height:34px;border-radius:10px;background:var(--silber);color:#16181C;display:grid;place-items:center;font-weight:700;font-family:var(--display);flex:none}
+.lern b{display:block}.lern small{color:var(--muted);font-size:13.5px}
+@media (max-width:900px){.jugend{grid-template-columns:1fr}}
+.zitat{font-family:var(--display);font-size:clamp(26px,3.6vw,42px);font-weight:500;line-height:1.2;max-width:900px;text-wrap:balance}
+.zitat footer{font-family:var(--body);font-size:15px;color:var(--muted);margin-top:18px}
+
+/* Abschluss + Fuß */
+.schluss{text-align:center;display:grid;gap:22px;justify-items:center;padding-block:clamp(70px,10vw,130px);position:relative}
+.schluss::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,rgba(201,206,213,.1),transparent 60%);pointer-events:none}
+footer.fuss{border-top:1px solid var(--line);padding-block:40px;color:var(--dim);font-size:14px}
+footer.fuss .w{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+footer.fuss a{text-decoration:none;color:var(--muted)}
+
+/* Scroll-Übergang: Vermögen wird zur Karte (wie bei Produktseiten) */
+.morph{height:340vh;padding:0;position:relative}
+.morph-buehne{position:sticky;top:calc(64px + env(safe-area-inset-top,0px));height:calc(100vh - 64px);overflow:hidden;display:grid;grid-template-rows:auto 1fr;align-items:center}
+.morph-texte{position:relative;width:100%;height:190px;padding-top:28px}
+.mt{position:absolute;inset:28px max(16px,env(safe-area-inset-left,0px)) auto;display:grid;gap:10px;text-align:center;justify-items:center;opacity:0;transform:translateY(16px);transition:opacity .45s,transform .45s}
+.mt.an{opacity:1;transform:none}
+.mt h2{font-size:clamp(26px,3.8vw,46px)}
+.morph-raum{position:relative;height:100%;display:grid;place-items:center;perspective:1500px}
+.m-rest{position:absolute;inset:0;pointer-events:none}
+.mr{position:absolute;left:50%;top:50%;width:150px;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:12px;color:var(--muted);display:grid;gap:2px;
+  transform:translate(calc(-50% + var(--x) * (170px + var(--ab,0) * 260px) * var(--sx,1)), calc(-50% + var(--y) * (90px + var(--ab,0) * 160px)));opacity:calc(1 - var(--ab,0) * 1.4)}
+.mr b{font-family:var(--display);font-size:20px;color:var(--ink)}
+.m-karte{position:relative;width:var(--b,300px);height:var(--h,300px);border-radius:22px;background:linear-gradient(135deg,#F7F8FA 0%,#C2C7CE 35%,#EEF0F2 55%,#9AA1AA 80%,#C9CED5 100%);color:#16181C;box-shadow:0 50px 90px -30px #000,inset 0 1px 0 rgba(255,255,255,.7);
+  transform:translateX(var(--tx,0)) translateY(var(--ty,0)) scale(var(--sk,1)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotateZ(var(--rz,0deg));transform-style:preserve-3d;overflow:hidden}
+.m-karte::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.55) 45%,transparent 60%);transform:translateX(var(--gl,-80%));pointer-events:none}
+.m-verm,.m-kk{position:absolute;inset:0;padding:22px;display:flex;flex-direction:column;justify-content:space-between}
+.m-verm{opacity:var(--v,1)}
+.m-verm span{font-size:12.5px;color:#3A4048}
+.m-verm b{font-family:var(--display);font-size:34px;letter-spacing:-.02em}
+.m-verm svg{width:100%;height:80px}.m-verm path{fill:none;stroke:#16181C;stroke-width:2.2;stroke-linecap:round}
+.m-kk{opacity:var(--k,0)}
+.m-kk .oben{display:flex;justify-content:space-between;align-items:center}
+.m-kk .marke{font-family:var(--display);font-weight:300;letter-spacing:.18em;font-size:22px}
+.m-kk .chip{width:46px;height:36px;border-radius:7px;background:linear-gradient(135deg,#D8C9A0,#A8936A 50%,#E3D6B1);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.m-kk .nummer{font-size:clamp(16px,2.4vw,21px);letter-spacing:.14em;font-weight:500;font-variant-numeric:tabular-nums}
+.m-kk .unten{display:flex;justify-content:space-between;align-items:flex-end;font-size:11.5px;letter-spacing:.06em}
+.m-kk .unten b{display:block;font-size:13.5px;letter-spacing:.08em}
+.m-umsaetze{position:absolute;right:max(16px,6vw);top:50%;transform:translateY(-50%);display:grid;gap:10px;width:min(320px,42vw)}
+.mu{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font-size:14.5px;
+  opacity:clamp(0, calc(var(--u,0) * 4 - var(--i) * .8), 1);transform:translateX(calc((1 - clamp(0, calc(var(--u,0) * 4 - var(--i) * .8), 1)) * 60px))}
+.mu small{display:block;color:var(--muted);font-size:12px}
+.mu b{font-variant-numeric:tabular-nums}
+.mu.bud{flex-direction:column;align-items:stretch}
+.mu.bud i{display:block;height:8px;border-radius:4px;background:var(--bg2);overflow:hidden}
+.mu.bud em{display:block;height:100%;width:80%;background:var(--silber)}
+@media (max-width:820px){.m-umsaetze{right:auto;left:50%;top:auto;bottom:16px;transform:translateX(-50%);width:min(340px,90vw);gap:8px}.mu{padding:9px 12px;font-size:13.5px}.mr{width:112px;--sx:.62}}
+
+
+.vorschau.grafik{gap:14px}
+.vorschau.grafik svg{width:100%;height:auto;display:block}
+.vorschau .cap{color:var(--muted);font-size:14px}
+.panel:not([hidden]) .ring{animation:ringein 1.1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ringein{from{stroke-dasharray:0 400}}
+.panel:not([hidden]) .bal{animation:balein .9s .2s cubic-bezier(.2,.8,.2,1) both;transform-box:fill-box;transform-origin:left}
+@keyframes balein{from{transform:scaleX(0)}}
+.panel:not([hidden]) .linie{stroke-dasharray:600;animation:liniein 1.4s ease-out both}
+@keyframes liniein{from{stroke-dashoffset:600}to{stroke-dashoffset:0}}
+.panel:not([hidden]) .zeitl{stroke-dasharray:100;animation:liniein2 1s ease-out both}
+@keyframes liniein2{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.offen{animation:blinkr 1.6s infinite}
+@keyframes blinkr{50%{opacity:.45}}
+
+
+/* Jugend-Seite (neu) */
+.j-start{padding-block:clamp(70px,10vw,140px) 40px;text-align:center;position:relative}
+.j-start::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(201,206,213,.12),transparent 60%);pointer-events:none}
+.j-start .w{position:relative;display:grid;justify-items:center;gap:18px}
+.j-start .lead{font-size:clamp(18px,2vw,21px);color:var(--muted);max-width:620px}
+.j-zwei{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+@media (max-width:900px){.j-zwei{grid-template-columns:1fr}}
+.j-text{display:grid;gap:18px}.j-text p{color:var(--muted);font-size:17px}
+.j-hinweis{font-size:13px!important;color:var(--dim)!important}
+.chat{background:#101215;border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:0 40px 80px -40px #000;max-width:440px;justify-self:center;width:100%}
+.chat-kopf{display:flex;gap:12px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--surface)}
+.chat-bild{width:38px;height:38px;border-radius:50%;background:var(--silber);color:#16181C;display:grid;place-items:center;font-weight:700;font-size:13px}
+.chat-kopf small{display:block;color:var(--muted);font-size:12px}
+.chat-verlauf{padding:18px;display:grid;gap:10px;min-height:430px;align-content:start}
+.msg{max-width:82%;padding:9px 13px;border-radius:16px;font-size:14.5px;line-height:1.4;opacity:0;transform:translateY(10px) scale(.97);transition:opacity .4s,transform .4s cubic-bezier(.2,.9,.3,1.2)}
+.msg small{display:block;font-size:11.5px;color:#C9CED5;font-weight:600;margin-bottom:2px}
+.msg.l{background:var(--surface2);justify-self:start;border-bottom-left-radius:5px}
+.msg.r{background:var(--silber);color:#16181C;justify-self:end;border-bottom-right-radius:5px}
+.msg.zeig{opacity:1;transform:none}
+.tippt{display:flex;gap:4px;padding:10px 13px;background:var(--surface2);border-radius:16px;justify-self:start;opacity:0}
+.tippt.zeig{opacity:1}
+.tippt i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:tipp 1.2s infinite}
+.tippt i:nth-child(2){animation-delay:.15s}.tippt i:nth-child(3){animation-delay:.3s}
+@keyframes tipp{30%{transform:translateY(-4px);opacity:1}0%,60%,100%{opacity:.4}}
+.j-gross{font-family:var(--display);font-size:clamp(30px,4.6vw,58px);font-weight:700;line-height:1.1;letter-spacing:-.02em;display:grid;gap:8px;max-width:1000px;margin-bottom:56px;text-wrap:balance}
+.j-drei{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.j-karte{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px;display:grid;gap:10px;align-content:start}
+.j-karte p{color:var(--muted);font-size:15px}
+.j-nr{font-family:var(--display);font-size:40px;font-weight:300}
+.erklaer{display:grid;gap:12px}
+.erk{display:flex;gap:16px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
+.erk-ic{width:42px;height:42px;border-radius:12px;background:var(--silber);color:#16181C;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:20px;flex:none}
+.erk p{color:var(--muted);font-size:15px;margin-top:4px}
+
+
+.preis.vermieter{border:1.5px dashed #3A4048;background:repeating-linear-gradient(135deg,var(--surface) 0 14px,#17191D 14px 28px)}
+.preis .status{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#C9CED5;border:1px solid #3A4048;border-radius:99px;padding:4px 12px;justify-self:start}
+.preis .status i{width:7px;height:7px;border-radius:50%;background:#C9CED5;animation:blink 1.6s infinite}
+.vm{display:grid;gap:2px;padding:12px 14px;border-radius:12px;background:var(--bg2);border:1px solid var(--line)}
+.vm span{font-size:13.5px;color:var(--muted)}
+.vm-preis{font-family:var(--display);font-size:22px;font-weight:600;color:#C9CED5}
+.preis .betrag{font-size:clamp(34px,3.2vw,46px)}
+
+
+/* Übergang beginnt ganz oben */
+.morph{height:360vh}
+.morph-texte{height:250px}
+.mt.erst h1{font-size:clamp(38px,6vw,76px)}
+.mt.erst .cta{margin-top:6px}
+@media (max-width:820px){.morph-texte{height:300px}.mt.erst h1{font-size:clamp(34px,10vw,48px)}}
+/* Zitate */
+.zitate{position:relative;min-height:220px}
+.zt{position:absolute;inset:0;margin:0;opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s;display:grid;gap:18px;align-content:start}
+.zt.an{opacity:1;transform:none;position:relative}
+.zt blockquote{margin:0;font-family:var(--display);font-size:clamp(26px,3.6vw,44px);font-weight:500;line-height:1.2;max-width:900px;text-wrap:balance}
+.zt figcaption{color:var(--muted);font-size:15px}
+.zt-punkte{display:flex;gap:8px;margin-top:26px}
+.zt-punkte button{width:28px;height:6px;border-radius:3px;border:0;background:var(--line);cursor:pointer;padding:0}
+.zt-punkte button[aria-selected="true"]{background:var(--silber)}
+/* Team */
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.mitglied{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px;display:grid;gap:14px;align-content:start;transition:transform .3s,border-color .3s}
+.mitglied:hover{transform:translateY(-4px);border-color:#4A5058}
+.av{width:72px;height:72px;border-radius:22px;background:var(--silber);color:#16181C;display:grid;place-items:center;font-family:var(--display);font-size:26px;font-weight:700}
+.mitglied .rolle{color:var(--muted);font-size:14px}
+.mitglied blockquote{margin:0;font-size:16px;line-height:1.5;color:#D3D7DC;border-left:2px solid #3A4048;padding-left:14px}
+
+
+.ceo{display:grid;grid-template-columns:minmax(200px,320px) 1fr;gap:48px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,4vw,48px)}
+@media (max-width:760px){.ceo{grid-template-columns:1fr}}
+.ceo-bild{aspect-ratio:1;border-radius:28px;background:var(--silber);color:#16181C;display:grid;place-items:center;font-family:var(--display);font-size:clamp(64px,9vw,110px);font-weight:700;letter-spacing:-.03em;box-shadow:0 30px 60px -30px #000}
+.ceo-text{display:grid;gap:14px}
+.ceo-text h2{font-size:clamp(34px,4.6vw,56px)}
+.ceo-text blockquote{margin:6px 0;font-family:var(--display);font-size:clamp(20px,2.4vw,28px);font-weight:500;line-height:1.3;border-left:3px solid #C9CED5;padding-left:20px;text-wrap:balance}
+
+/* Kreditkarte */
+.kartenbuehne{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
+@media (max-width:900px){.kartenbuehne{grid-template-columns:1fr}}
+.kb-raum{perspective:1400px;display:grid;place-items:center;min-height:340px;position:relative}
+.kb-raum::before{content:"";position:absolute;width:70%;height:30px;bottom:18px;background:radial-gradient(ellipse,rgba(0,0,0,.7),transparent 70%);filter:blur(6px)}
+.kk{width:min(420px,100%);aspect-ratio:1.586;position:relative;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.8,.2,1);animation:kkrein 1.1s cubic-bezier(.2,.8,.2,1) both,kkschweb 6s 1.1s ease-in-out infinite;cursor:pointer}
+@keyframes kkrein{from{transform:rotateY(-70deg) rotateX(20deg) translateY(60px);opacity:.001}}
+@keyframes kkschweb{50%{translate:0 -12px}}
+.kk.dreh{transform:rotateY(180deg)}
+.kk-seite{position:absolute;inset:0;border-radius:20px;backface-visibility:hidden;overflow:hidden;padding:24px;display:flex;flex-direction:column;justify-content:space-between;color:#16181C;background:linear-gradient(135deg,#F7F8FA 0%,#C2C7CE 35%,#EEF0F2 55%,#9AA1AA 80%,#C9CED5 100%);box-shadow:0 40px 80px -30px #000,inset 0 1px 0 rgba(255,255,255,.7)}
+.kk-seite::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.55) 45%,transparent 60%);transform:translateX(var(--glanz,-60%));transition:transform .2s;pointer-events:none}
+.kk-hinten{transform:rotateY(180deg);background:linear-gradient(135deg,#2A2E34,#121417);color:#E9ECEF;padding:0}
+.kk .oben{display:flex;justify-content:space-between;align-items:center}
+.kk .marke{font-family:var(--display);font-weight:300;letter-spacing:.18em;font-size:22px}
+.kk .chip{width:46px;height:36px;border-radius:7px;background:linear-gradient(135deg,#D8C9A0,#A8936A 50%,#E3D6B1);position:relative;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.kk .chip::before{content:"";position:absolute;inset:8px 0;border-block:1px solid rgba(0,0,0,.2)}
+.kk .nummer{font-family:"IBM Plex Sans",monospace;font-size:clamp(17px,3.2vw,22px);letter-spacing:.14em;font-weight:500;font-variant-numeric:tabular-nums}
+.kk .unten{display:flex;justify-content:space-between;align-items:flex-end;font-size:12px;letter-spacing:.06em}
+.kk .unten b{display:block;font-size:14px;letter-spacing:.08em}
+.kk .streifen{height:46px;background:#0A0B0D;margin-top:26px}
+.kk .feld{margin:18px 24px;background:#E9ECEF;color:#16181C;border-radius:6px;padding:8px 12px;font-size:13px;display:flex;justify-content:space-between}
+.kk .info{padding:0 24px;font-size:12.5px;color:#9AA1AA}
+.kk-tipp{font-size:13px;color:var(--dim);text-align:center;margin-top:14px}
+.buchungen-flug{display:grid;gap:10px}
+.flug{display:flex;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font-size:15px;animation:flug .7s cubic-bezier(.2,.8,.2,1) both}
+.flug:nth-child(2){animation-delay:.15s}.flug:nth-child(3){animation-delay:.3s}.flug:nth-child(4){animation-delay:.45s}
+@keyframes flug{from{opacity:.001;transform:translateX(-30px) scale(.96)}}
+.flug b{font-variant-numeric:tabular-nums}
+/* Junge Leute */
+.jhero{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+@media (max-width:900px){.jhero{grid-template-columns:1fr}}
+.fragen{display:flex;flex-wrap:wrap;gap:10px}
+.frage{background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:10px 16px;font-size:15px;color:#C8CCD2;animation:rein .7s cubic-bezier(.2,.8,.2,1) both}
+.frage:nth-child(2n){animation-delay:.1s}.frage:nth-child(3n){animation-delay:.2s}.frage:nth-child(4n){animation-delay:.3s}
+.erzaehl{display:grid;gap:18px;font-size:17.5px;color:#C8CCD2;max-width:760px}
+.abc{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.wort{perspective:1000px;height:180px;cursor:pointer;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left}
+.wort{display:block;width:100%}.wort .in{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.wort[aria-pressed="true"] .in{transform:rotateY(180deg)}
+.wort .v,.wort .r{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;padding:20px;display:flex;flex-direction:column;justify-content:space-between}
+.wort .v{background:var(--surface);border:1px solid var(--line)}
+.wort .v b{font-family:var(--display);font-size:24px}
+.wort .v small{color:var(--dim);font-size:13px}
+.wort .r{transform:rotateY(180deg);background:var(--silber);color:#16181C;font-size:14.5px;line-height:1.45}
+.rechner{display:grid;grid-template-columns:1fr 1.2fr;gap:36px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,4vw,44px)}
+@media (max-width:860px){.rechner{grid-template-columns:1fr}}
+.rechner label{display:grid;gap:8px;font-weight:600}
+.rechner input[type=range]{width:100%;accent-color:#C9CED5}
+.rechner .betrag{font-family:var(--display);font-size:40px;font-weight:700}
+.topf{display:grid;gap:12px}
+.topf div{display:grid;gap:6px}
+.topf .k{display:flex;justify-content:space-between;font-size:15px}
+.topf .k b{font-variant-numeric:tabular-nums}
+.topf .tr{height:12px;border-radius:6px;background:var(--bg2);overflow:hidden}
+.topf .tr i{display:block;height:100%;border-radius:6px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.check{display:grid;gap:10px}
+.check label{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;font-size:15.5px}
+.check input{width:20px;height:20px;accent-color:#C9CED5}
+.check label:has(input:checked){border-color:#6B727C}
+.check label:has(input:checked) span{color:var(--muted);text-decoration:line-through}
+.fortschritt{height:8px;border-radius:4px;background:var(--surface2);overflow:hidden;margin-top:8px}.fortschritt i{display:block;height:100%;width:0;background:var(--silber);transition:width .4s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.b svg path{stroke-dashoffset:0}}
 </style>
 </head>
 <body>
 
 
-<nav><div class="w">
-  <a class="logo" href="#">Imura<span>.</span></a>
-  <div class="links"><a href="#funktionen">Funktionen</a><a href="#vermieter">Für Vermieter</a><a href="#sicherheit">Sicherheit</a><a href="#preise">Preise</a><a href="#faq">FAQ</a></div>
-  <a class="btn s" href="#download">Kostenlos laden</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><linearGradient id="sv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7F8FA"/><stop offset=".45" stop-color="#B4BAC2"/><stop offset=".7" stop-color="#E6E9ED"/><stop offset="1" stop-color="#868D97"/></linearGradient></defs>
+  <symbol id="logo" viewBox="0 0 512 512"><rect width="512" height="512" rx="116" fill="#1D2025"/><rect x="146" y="150" width="220" height="56" rx="28" fill="url(#sv)"/><rect x="146" y="228" width="160" height="56" rx="28" fill="url(#sv)" opacity=".7"/><rect x="146" y="306" width="100" height="56" rx="28" fill="url(#sv)" opacity=".45"/></symbol>
+</svg>
+
+<nav aria-label="Hauptnavigation"><div class="w">
+  <a class="logo" href="#start"><svg width="30" height="30"><use href="#logo"/></svg><span class="metal">imura</span></a>
+  <div class="links">
+    <a href="#start">Start</a><a href="#funktionen">Funktionen</a><a href="#jugend">Für junge Leute</a><a href="#team">Team</a><a href="#preise">Preise</a><a href="#ueber">Über Imura</a><a href="testphase.html">Testphase</a>
+  </div>
+  <a class="btn s klein" href="testphase.html">Testplatz sichern</a>
 </div></nav>
 
-<div class="w hero">
-  <div>
-    <div class="pill"><i></i>Neu: Geldfluss, Verträge &amp; europäische ETFs</div>
-    <h1>Dein ganzes Vermögen. Eine App.</h1>
-    <p class="lead">Konten, Depot, Immobilien und Verträge an einem Ort – mit echten Kursen, Mieteingang, Fristen und Steuer-Helfer. Deine Daten bleiben auf deinem Gerät.</p>
-    <div class="cta"><a class="btn" href="#download">⬇ Für Windows laden</a><a class="btn g" href="#funktionen">Funktionen ansehen</a></div>
-    <div class="trust"><span><b>Ende-zu-Ende</b> verschlüsselt</span><span><b>Keine</b> Werbung</span><span><b>Made in</b> Germany</span></div>
-  </div>
-  <div class="mock" aria-label="Ansicht der App">
-    <div class="mtop"><span class="muted" style="font-size:13px">Gesamtvermögen</span><span style="font-size:12px;color:var(--brand);font-weight:600">+7.045 € in 12 Monaten</span></div>
-    <div class="mbig">418.321 €</div>
-    <svg class="mchart" viewBox="0 0 400 120" preserveAspectRatio="none" width="100%"><defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5FBF9F" stop-opacity=".35"/><stop offset="1" stop-color="#5FBF9F" stop-opacity="0"/></linearGradient></defs><path d="M0 92 L30 88 60 90 90 80 120 82 150 70 180 72 210 60 240 64 270 50 300 46 330 52 360 34 400 22 L400 120 L0 120Z" fill="url(#g)"/><polyline fill="none" stroke="#5FBF9F" stroke-width="2.5" points="0,92 30,88 60,90 90,80 120,82 150,70 180,72 210,60 240,64 270,50 300,46 330,52 360,34 400,22"/></svg>
-    <div class="mgrid">
-      <div class="mk"><span>Depot</span><b>16.702 €</b></div>
-      <div class="mk"><span>Immobilien</span><b>245.000 €</b></div>
-      <div class="mk"><span>Sparquote</span><b style="color:var(--brand)">28 %</b></div>
-      <div class="mk"><span>Miete</span><b>780 €</b></div>
-      <div class="mk"><span>Fristen</span><b style="color:var(--gold)">2</b></div>
-      <div class="mk"><span>Verträge</span><b>607 €</b></div>
+<!-- ============ START ============ -->
+<main id="seite-start" class="seite">
+  <section class="morph" id="morph" aria-label="Vom Vermögen zur Karte">
+    <div class="morph-buehne">
+      <div class="morph-texte w">
+        <div class="mt erst" data-ab="-1" data-bis=".28"><span class="eyebrow">Finanzen · Immobilien · Depot</span><h1>Dein Geld. <span class="glanz">Endlich verstanden.</span></h1><p class="muted">Konten, Depot, Immobilien und Verträge an einem Ort – verschlüsselt auf deinem Gerät.</p><div class="cta" style="justify-content:center"><a class="btn s" href="testphase.html">Testplatz sichern</a><a class="btn g" href="#funktionen">Was Imura kann</a></div></div>
+        <div class="mt" data-ab=".28" data-bis=".62"><span class="eyebrow">Jede Zahlung</span><h2>Egal, mit welcher Karte <span class="metal">du zahlst.</span></h2><p class="muted">Girocard, Kreditkarte oder Handy – jeder Umsatz deiner Bank fließt in deinen Überblick.</p></div>
+        <div class="mt" data-ab=".62" data-bis="1.01"><span class="eyebrow">Sofort sortiert</span><h2>Kategorie. Budget. <span class="metal">Fertig.</span></h2><p class="muted">Imura ordnet jede Zahlung zu und zieht sie von deinem Budget ab.</p></div>
+      </div>
+      <div class="morph-raum">
+        <div class="m-rest" aria-hidden="true">
+          <div class="mr" style="--x:-1;--y:-1">Sparquote<b>28 %</b></div>
+          <div class="mr" style="--x:1;--y:-1">Depot<b class="pos">+12,4 %</b></div>
+          <div class="mr" style="--x:-1;--y:1">Mieten<b>2 / 3</b></div>
+          <div class="mr" style="--x:1;--y:1">Cashflow<b class="pos">+820 €</b></div>
+        </div>
+        <div class="m-karte" id="mkarte">
+          <div class="m-verm"><span>Gesamtvermögen</span><b>418.321 €</b><span>▲ 7.045 € in 12 Monaten</span>
+            <svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 L20 46 40 48 60 40 80 41 100 34 120 35 140 26 160 27 180 18 200 12"/></svg></div>
+          <div class="m-kk">
+            <div class="oben"><span class="marke" style="letter-spacing:.06em;font-weight:500;font-size:17px">Deine Bank</span><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#16181C" stroke-width="1.8" stroke-linecap="round"><path d="M8 7a7 7 0 0 1 0 10M12 5a10 10 0 0 1 0 14M16 3a13 13 0 0 1 0 18"/></svg></div>
+            <div class="chip" aria-hidden="true"></div>
+            <div class="nummer">4921 •••• •••• 2026</div>
+            <div class="unten"><div>KARTENINHABER<b>DEIN NAME</b></div><div style="text-align:right">GÜLTIG BIS<b>12/30</b></div></div>
+          </div>
+        </div>
+        <div class="m-umsaetze" aria-hidden="true">
+          <div class="mu" style="--i:0"><span>REWE Markt<small>Lebensmittel</small></span><b>−62,40 €</b></div>
+          <div class="mu" style="--i:1"><span>Spotify<small>Abos</small></span><b>−10,99 €</b></div>
+          <div class="mu" style="--i:2"><span>Tankstelle<small>Mobilität</small></span><b>−48,20 €</b></div>
+          <div class="mu bud" style="--i:3"><span>Budget Lebensmittel<small>noch 70 € frei</small></span><i><em></em></i></div>
+        </div>
+      </div>
     </div>
-  </div>
-</div>
+  </section>
 
-<section id="funktionen"><div class="w">
-  <div class="kopf rein"><h2>Alles, was sonst in fünf Apps und drei Excel-Tabellen steckt.</h2><p>Imura verbindet Haushaltsbuch, Depot-Tracker, Vermieter-Software und Vertragsverwaltung.</p></div>
-  <div class="feat">
-    <div class="f rein"><div class="ic" style="background:#5FBF9F22">💶</div><h3>Konten &amp; Buchungen</h3><p>Online-Banking-Abruf (FinTS) oder CSV-Import. Die App lernt deine Kategorien.</p><ul><li>Geldfluss-Diagramm</li><li>Budgets, Daueraufträge, Belege</li><li>Mehrfachauswahl &amp; Rückgängig</li></ul></div>
-    <div class="f rein"><div class="ic" style="background:#7FA8D122">📈</div><h3>Depot</h3><p>Aktien und ETFs mit echten Kursen – auch europäische ETFs per ISIN.</p><ul><li>Kursverlauf &amp; Einstand</li><li>Dividenden &amp; Freibetrag</li><li>Sparpläne automatisch gebucht</li></ul></div>
-    <div class="f rein"><div class="ic" style="background:#E0A44122">🏠</div><h3>Immobilien</h3><p>Rendite, Cashflow und Tilgung je Objekt – und alles rund um Mieter.</p><ul><li>Mieteingang erkennt offene Mieten</li><li>Nebenkostenabrechnung als PDF</li><li>Anlage V, Mieterhöhung, Fristen</li></ul></div>
-    <div class="f rein"><div class="ic" style="background:#A596D622">📄</div><h3>Verträge</h3><p>Versicherungen, Strom, Handy, Abos – erkannt aus deinen Buchungen.</p><ul><li>Kündigungsfristen im Blick</li><li>Preiserhöhungen erkannt</li><li>Kündigung als PDF</li></ul></div>
-    <div class="f rein"><div class="ic" style="background:#E8806A22">🧮</div><h3>Rechner &amp; Planung</h3><p>Rente, Sparplan, Kredit, Mieten vs. Kaufen, Schuldenplan und Kaufprüfung.</p><ul><li>Prognose für deinen Kontostand</li><li>Monats- und Jahresrückblick</li></ul></div>
-    <div class="f rein"><div class="ic" style="background:#5FBF9F22">🧾</div><h3>Steuer-Helfer</h3><p>Sammelt Werbungskosten, Handwerker, Spenden das ganze Jahr – mit Belegen als PDF.</p><ul><li>Anlage V je Objekt</li><li>Dividenden &amp; Sparerpauschbetrag</li></ul></div>
-  </div>
-</div></section>
+  <div class="band" aria-hidden="true"><div class="lauf">
+    <span>Kontostand</span><span>Sparquote</span><span>Mieteingang</span><span>Dividenden</span><span>Kündigungsfristen</span><span>Budgets</span><span>Anlage V</span><span>Notgroschen</span><span>Geldfluss</span><span>Sparziele</span>
+    <span>Kontostand</span><span>Sparquote</span><span>Mieteingang</span><span>Dividenden</span><span>Kündigungsfristen</span><span>Budgets</span><span>Anlage V</span><span>Notgroschen</span><span>Geldfluss</span><span>Sparziele</span>
+  </div></div>
 
+  <section><div class="w">
+    <div class="kopf"><span class="eyebrow">Warum Imura</span><h2>Weniger Zettel, weniger Apps, <span class="metal">mehr Klarheit.</span></h2><p>Die meisten Menschen verteilen ihr Geld über ein Girokonto, ein Tagesgeld, ein Depot, vielleicht eine Wohnung – und behalten trotzdem nie den Überblick. Imura führt alles zusammen und erklärt dir, was die Zahlen bedeuten.</p></div>
+    <div class="raster">
+      <div class="karte"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 7h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l12-3v3M16 13h2"/></svg></div><h3>Alles an einem Ort</h3><p>Konten, Depot, Immobilien und Verträge in einer Übersicht, die du selbst zusammenstellst.</p></div>
+      <div class="karte"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9M12 7v5l3 2"/></svg></div><h3>Verständlich statt kompliziert</h3><p>Klare Sprache, keine Fachbegriffe ohne Erklärung. Jede Kachel öffnet sich und zeigt, wie die Zahl entsteht.</p></div>
+      <div class="karte"><div class="ic"><svg viewBox="0 0 24 24"><path d="M6 11V8a6 6 0 0 1 12 0v3M5 11h14v10H5z"/></svg></div><h3>Deine Daten gehören dir</h3><p>Alles liegt verschlüsselt auf deinem Gerät. Kein Verkauf von Daten, keine Werbung, keine Tracker.</p></div>
+    </div>
+  </div></section>
 
-<section id="bilder"><div class="w">
-  <div class="kopf rein"><h2>So sieht's aus.</h2><p>Echte Bilder aus der App – mit Beispieldaten.</p></div>
-  <div class="galerie">
-    <figure class="rein"><img src="bilder/1_uebersicht.png" alt="Übersicht mit Gesamtvermögen" loading="lazy"><figcaption>Dein ganzes Vermögen auf einen Blick</figcaption></figure>
-    <figure class="rein"><img src="bilder/2_geldfluss.png" alt="Geldfluss-Diagramm" loading="lazy"><figcaption>Sieh, wohin dein Geld fließt</figcaption></figure>
-    <figure class="rein"><img src="bilder/3_immobilien.png" alt="Immobilien mit Mietern" loading="lazy"><figcaption>Mieten, Rendite und Tilgung je Objekt</figcaption></figure>
-    <figure class="rein"><img src="bilder/4_depot.png" alt="Depot mit Kursverlauf" loading="lazy"><figcaption>Aktien und ETFs mit echten Kursen</figcaption></figure>
-    <figure class="rein"><img src="bilder/5_vertraege.png" alt="Verträge und Fristen" loading="lazy"><figcaption>Nie wieder eine Kündigungsfrist verpassen</figcaption></figure>
-    <figure class="rein"><img src="bilder/6_buchungen.png" alt="Buchungen" loading="lazy"><figcaption>Alle Umsätze, schnell sortiert</figcaption></figure>
-  </div>
-</div></section>
-<section id="vermieter" class="band"><div class="w split">
-  <div class="rein">
-    <h2>Für private Vermieter gebaut.</h2>
-    <p class="muted" style="font-size:17px">Ob eine Eigentumswohnung oder ein Mehrfamilienhaus: Du siehst sofort, wer gezahlt hat, wie viel übrig bleibt und welche Frist als Nächstes ansteht.</p>
-    <ul class="check">
-      <li>Offene Mieten werden automatisch aus deinen Kontoumsätzen erkannt</li>
-      <li>Nebenkostenabrechnung je Mieter mit Umlageschlüssel</li>
-      <li>Mieterkonto, Mieterhöhung und Schreiben als PDF</li>
-      <li>Darlehen, Zinsbindung und Schuldenplan mit Sondertilgung</li>
-    </ul>
-  </div>
-  <div class="mock rein" style="transform:none">
-    <div style="display:flex;justify-content:space-between;margin-bottom:10px"><b>MFH Lindenstraße 12</b><span style="font-size:12px;font-weight:700;color:var(--neg)">Miete offen</span></div>
-    <table style="width:100%;border-collapse:collapse;font-size:14px">
-      <tr style="color:var(--muted);font-size:12px"><td>Einheit</td><td>Mieter</td><td style="text-align:right">Status</td></tr>
-      <tr><td>EG links</td><td>Meier</td><td style="text-align:right;color:var(--brand)">bezahlt</td></tr>
-      <tr><td>EG rechts</td><td>Schulz</td><td style="text-align:right;color:var(--brand)">bezahlt</td></tr>
-      <tr><td>1. OG links</td><td>Yilmaz</td><td style="text-align:right;color:var(--neg)">250 € offen</td></tr>
-      <tr><td>1. OG rechts</td><td>Kraus</td><td style="text-align:right;color:var(--brand)">bezahlt</td></tr>
-    </table>
-    <div class="mgrid" style="margin-top:14px"><div class="mk"><span>Cashflow</span><b style="color:var(--brand)">+620 €</b></div><div class="mk"><span>Rendite</span><b>4,9 %</b></div><div class="mk"><span>Tilgung</span><b>58 %</b></div></div>
-  </div>
-</div></section>
+  <section style="padding-top:0"><div class="w">
+    <div class="zahlen">
+      <div class="zahl"><b class="metal">18</b><span>Kacheln für deine Übersicht</span></div>
+      <div class="zahl"><b class="metal">0</b><span>Werbung, Tracker oder Datenverkauf</span></div>
+      <div class="zahl"><b class="metal">5 Min.</b><span>bis zur ersten eigenen Übersicht</span></div>
+      <div class="zahl"><b class="metal">100 %</b><span>verschlüsselt auf deinem Gerät</span></div>
+    </div>
+  </div></section>
 
-<section id="sicherheit"><div class="w split">
-  <div class="rein"><h2>Deine Daten gehören dir.</h2><p class="muted" style="font-size:17px">Kein Konto nötig, keine Cloud-Pflicht, kein Datenverkauf. Wer mehrere Geräte nutzt, synchronisiert Ende-zu-Ende verschlüsselt – nicht einmal wir können mitlesen.</p></div>
-  <div class="sicher">
-    <div class="rein"><b>🔒 Lokal verschlüsselt</b><span class="muted">Die Datenbank auf deinem Gerät ist verschlüsselt, optional mit PIN.</span></div>
-    <div class="rein"><b>🔑 Ende-zu-Ende-Sync</b><span class="muted">Der Schlüssel entsteht aus deinem Passwort und verlässt dein Gerät nie.</span></div>
-    <div class="rein"><b>🏦 Bank direkt</b><span class="muted">FinTS verbindet sich direkt mit deiner Bank – ohne Umweg über unsere Server.</span></div>
-    <div class="rein"><b>🇪🇺 Server in der EU</b><span class="muted">Sync-Server in der EU, DSGVO-konform. Konto jederzeit vollständig löschbar.</span></div>
-  </div>
-</div></section>
+  <section class="zitate-sek"><div class="w">
+    <div class="kopf"><span class="eyebrow">Worte, die uns antreiben</span><h2>Über Geld, <span class="metal">Wissen und Zeit.</span></h2></div>
+    <div class="zitate" id="zitate">
+      <figure class="zt an"><blockquote>„Eine Investition in Wissen bringt immer noch die besten Zinsen.“</blockquote><figcaption>Benjamin Franklin</figcaption></figure>
+      <figure class="zt"><blockquote>„Der Preis ist, was du zahlst. Der Wert ist, was du bekommst.“</blockquote><figcaption>Warren Buffett</figcaption></figure>
+      <figure class="zt"><blockquote>„Geld soll kein Thema sein, vor dem man Angst hat. Es soll ein Werkzeug sein, das man versteht.“</blockquote><figcaption>Leitgedanke von Imura</figcaption></figure>
+      <figure class="zt"><blockquote>„Wer nicht weiß, wohin sein Geld geht, wundert sich, wo es geblieben ist.“</blockquote><figcaption>Das Imura-Team</figcaption></figure>
+    </div>
+    <div class="zt-punkte" role="tablist" aria-label="Zitat wählen"></div>
+  </div></section>
 
-<section id="preise" class="band"><div class="w">
-  <div class="kopf rein"><h2>Kostenlos starten. Pro, wenn du mehr willst.</h2><p>Preise inkl. MwSt. Bezahlung sicher über Lemon Squeezy.</p></div>
-  <div class="preise">
-    <div class="p rein"><h3>Gratis</h3><div class="preis">0 €</div><ul><li>1 Konto, 1 Immobilie, 2 Budgets</li><li>Depot mit Kursen</li><li>Rechner &amp; Rückblick</li><li class="nein">Geräte-Sync</li><li class="nein">Bankabruf</li></ul><a class="btn g" href="#download">Laden</a></div>
-    <div class="p top rein"><h3>Pro Jahr</h3><div class="preis">34,99 € <small>/ Jahr</small></div><ul><li>Unbegrenzt Konten, Immobilien, Budgets</li><li>Online-Banking-Abruf</li><li>Geräte-Sync (verschlüsselt)</li><li>Mieter, Nebenkosten, Steuer-Helfer</li><li>PDF-Exporte</li></ul><a class="btn" href="https://finanzimmo.lemonsqueezy.com/checkout/buy/3c17edb2-93ea-4710-9eec-8fd4d4b95a59">Pro kaufen</a></div>
-    <div class="p rein"><h3>Pro einmalig</h3><div class="preis">89,99 € <small>einmalig</small></div><ul><li>Alles aus Pro</li><li>Einmal zahlen, dauerhaft nutzen</li><li>Alle künftigen Updates</li></ul><a class="btn g" href="https://finanzimmo.lemonsqueezy.com/checkout/buy/0ddfbd3b-114c-49b0-aedf-a6ed3a48f391">Einmalig kaufen</a></div>
-  </div>
-</div></section>
+  <div class="schluss"><div class="w" style="display:grid;gap:22px;justify-items:center">
+    <h2 style="max-width:760px">Probier es aus – <span class="metal">mit Beispieldaten,</span> ganz ohne Anmeldung.</h2>
+    <div class="cta" style="justify-content:center"><a class="btn s" href="testphase.html">Testplatz sichern</a><a class="btn g" href="#ueber">Unsere Geschichte</a></div>
+  </div></div>
+</main>
 
-<section id="faq"><div class="w faq" style="max-width:820px">
-  <div class="kopf rein"><h2>Häufige Fragen</h2></div>
-  <details class="rein"><summary>Brauche ich ein Konto?</summary><p>Nein. Imura funktioniert komplett ohne Anmeldung. Ein Konto brauchst du nur für den Sync zwischen Geräten.</p></details>
-  <details class="rein"><summary>Welche Banken werden unterstützt?</summary><p>Alle Banken mit FinTS/HBCI – das sind die meisten deutschen Sparkassen, Volks- und Raiffeisenbanken und viele Direktbanken. Alternativ CSV-Import.</p></details>
-  <details class="rein"><summary>Was passiert, wenn ich mein Sync-Passwort vergesse?</summary><p>Mit dem Wiederherstellungsschlüssel, den du beim Einrichten bekommst, kommst du wieder an deine Daten. Ohne ihn können auch wir sie nicht entschlüsseln – das ist der Preis echter Verschlüsselung.</p></details>
-  <details class="rein"><summary>Woher kommen die Aktienkurse?</summary><p>Von Finnhub, Twelve Data und EODHD. Du trägst dafür einen eigenen, kostenlosen Schlüssel ein – so bleiben die Kosten bei 0 €.</p></details>
-  <details class="rein"><summary>Gibt es Imura für iPhone und Mac?</summary><p>Die Windows-Version ist da, iPhone und Mac folgen. Trag dich unten ein, um informiert zu werden.</p></details>
-  <details class="rein"><summary>Ist das eine Steuer- oder Anlageberatung?</summary><p>Nein. Imura hilft dir, den Überblick zu behalten. Berechnungen sind Schätzungen ohne Gewähr.</p></details>
-</div></section>
+<!-- ============ FUNKTIONEN ============ -->
+<main id="seite-funktionen" class="seite">
+  <section><div class="w">
+    <div class="kopf rein"><span class="eyebrow">Funktionen</span><h2>Alles, was sonst in <span class="metal">fünf Apps</span> steckt.</h2><p>Wähle einen Bereich – jeder ist für sich stark und alles hängt zusammen.</p></div>
+    <div class="reiter" role="tablist" aria-label="Bereiche">
+      <button role="tab" aria-selected="true" aria-controls="p1" id="t1">Geld &amp; Alltag</button>
+      <button role="tab" aria-selected="false" aria-controls="p2" id="t2">Depot</button>
+      <button role="tab" aria-selected="false" aria-controls="p3" id="t3">Immobilien</button>
+      <button role="tab" aria-selected="false" aria-controls="p4" id="t4">Verträge</button>
+      <button role="tab" aria-selected="false" aria-controls="p5" id="t5">Planen &amp; Steuern</button>
+    </div>
+    <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
+      <div class="text"><h3 style="font-size:30px">Wissen, wohin das Geld geht.</h3><p>Umsätze holst du per Online-Banking oder CSV. Imura sortiert sie selbst in Kategorien und lernt dabei dazu.</p>
+        <ul class="liste"><li>Budgets mit Warnung, bevor es knapp wird</li><li>Geldfluss-Diagramm: von Einnahmen zu Ausgaben</li><li>Sparziele mit voraussichtlichem Datum</li><li>Belege direkt an die Buchung hängen</li></ul></div>
+      <div class="vorschau grafik"><svg viewBox="0 0 320 200" role="img" aria-label="Ausgaben nach Kategorien als Ring, daneben Budget-Balken">
+  <g transform="translate(90 100)"><circle r="62" fill="none" stroke="#2A2E34" stroke-width="22"/>
+  <circle class="ring" r="62" fill="none" stroke="#C9CED5" stroke-width="22" stroke-dasharray="148 390" transform="rotate(-90)"/>
+  <circle class="ring" r="62" fill="none" stroke="#8C939C" stroke-width="22" stroke-dasharray="86 390" stroke-dashoffset="-150" transform="rotate(-90)"/>
+  <circle class="ring" r="62" fill="none" stroke="#5FC79B" stroke-width="22" stroke-dasharray="58 390" stroke-dashoffset="-238" transform="rotate(-90)"/></g>
+  <g font-family="IBM Plex Sans" font-size="12" fill="#9AA1AA"><text x="185" y="62">Wohnen</text><text x="185" y="112">Lebensmittel</text><text x="185" y="162">Sparen</text></g>
+  <rect x="185" y="70" width="115" height="8" rx="4" fill="#2A2E34"/><rect class="bal" x="185" y="70" width="92" height="8" rx="4" fill="#C9CED5"/>
+  <rect x="185" y="120" width="115" height="8" rx="4" fill="#2A2E34"/><rect class="bal" x="185" y="120" width="70" height="8" rx="4" fill="#8C939C"/>
+  <rect x="185" y="170" width="115" height="8" rx="4" fill="#2A2E34"/><rect class="bal" x="185" y="170" width="45" height="8" rx="4" fill="#5FC79B"/></svg>
+  <p class="cap">Der Ring zeigt, wofür dein Geld diesen Monat ausgegeben wurde. Die Balken zeigen, wie viel vom Budget schon verbraucht ist.</p></div>
+    </div>
+    <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+      <div class="text"><h3 style="font-size:30px">Dein Depot mit echten Kursen.</h3><p>Aktien und ETFs – auch europäische ETFs per ISIN. Mit Einstand, Rendite und Dividenden.</p>
+        <ul class="liste"><li>Kursverlauf und Gewinn je Position</li><li>Dividenden und Sparerpauschbetrag</li><li>Sparpläne werden automatisch gebucht</li></ul></div>
+      <div class="vorschau grafik"><svg viewBox="0 0 320 200" role="img" aria-label="Kursverlauf mit Kaufpunkten und Dividenden">
+  <defs><linearGradient id="vf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9CED5" stop-opacity=".25"/><stop offset="1" stop-color="#C9CED5" stop-opacity="0"/></linearGradient></defs>
+  <g stroke="#2A2E34"><line x1="0" y1="50" x2="320" y2="50"/><line x1="0" y1="100" x2="320" y2="100"/><line x1="0" y1="150" x2="320" y2="150"/></g>
+  <path d="M0 160 L30 150 60 154 90 130 120 136 150 112 180 118 210 92 240 96 270 70 300 64 320 52 L320 176 L0 176Z" fill="url(#vf)"/>
+  <path class="linie" d="M0 160 L30 150 60 154 90 130 120 136 150 112 180 118 210 92 240 96 270 70 300 64 320 52" fill="none" stroke="#C9CED5" stroke-width="2.5"/>
+  <g fill="#0C0D0F" stroke="#C9CED5" stroke-width="2"><circle cx="60" cy="154" r="5"/><circle cx="150" cy="112" r="5"/><circle cx="240" cy="96" r="5"/></g>
+  <g fill="#5FC79B"><rect x="117" y="182" width="6" height="12" rx="2"/><rect x="207" y="180" width="6" height="14" rx="2"/><rect x="297" y="178" width="6" height="16" rx="2"/></g></svg>
+  <p class="cap">Kursverlauf mit deinen Käufen (Punkte) und Dividenden-Ausschüttungen (grün).</p></div>
+    </div>
+    <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+      <div class="text"><h3 style="font-size:30px">Für private Vermieter gebaut.</h3><p>Ob eine Wohnung oder ein Mehrfamilienhaus: Du siehst, wer gezahlt hat, was übrig bleibt und welche Frist als Nächstes ansteht.</p>
+        <ul class="liste"><li>Offene Mieten automatisch aus den Kontoumsätzen erkannt</li><li>Nebenkostenabrechnung als PDF</li><li>Anlage V, Mieterhöhung, Darlehen und Zinsbindung</li></ul></div>
+      <div class="vorschau grafik"><svg viewBox="0 0 320 200" role="img" aria-label="Haus mit Wohnungen: grün bezahlt, rot offen">
+  <path d="M60 70 L160 20 L260 70" fill="none" stroke="#C9CED5" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="70" y="70" width="180" height="120" rx="6" fill="#16181C" stroke="#2A2E34"/>
+  <g font-family="IBM Plex Sans" font-size="11" fill="#9AA1AA">
+  <rect x="85" y="85" width="70" height="40" rx="6" fill="rgba(95,199,155,.18)" stroke="#5FC79B"/><text x="95" y="109">1. OG l.</text>
+  <rect class="offen" x="165" y="85" width="70" height="40" rx="6" fill="rgba(232,128,106,.18)" stroke="#E8806A"/><text x="175" y="109">1. OG r.</text>
+  <rect x="85" y="135" width="70" height="40" rx="6" fill="rgba(95,199,155,.18)" stroke="#5FC79B"/><text x="95" y="159">EG l.</text>
+  <rect x="165" y="135" width="70" height="40" rx="6" fill="rgba(95,199,155,.18)" stroke="#5FC79B"/><text x="175" y="159">EG r.</text></g></svg>
+  <p class="cap">Jede Wohnung zeigt sofort, ob die Miete da ist – erkannt aus deinen Kontoumsätzen. Rot: noch offen.</p></div>
+    </div>
+    <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+      <div class="text"><h3 style="font-size:30px">Nie wieder eine Frist verpassen.</h3><p>Imura erkennt Verträge aus deinen Buchungen und erinnert dich rechtzeitig an Kündigungsfristen und Preiserhöhungen.</p>
+        <ul class="liste"><li>Versicherungen, Strom, Handy, Abos</li><li>Kündigung als fertiges PDF</li><li>Hinweis auf Abos, die du kaum nutzt</li></ul></div>
+      <div class="vorschau grafik"><svg viewBox="0 0 320 200" role="img" aria-label="Zeitstrahl mit Kündigungsfristen">
+  <line x1="20" y1="100" x2="300" y2="100" stroke="#2A2E34" stroke-width="3"/><line class="zeitl" x1="20" y1="100" x2="120" y2="100" stroke="#C9CED5" stroke-width="3"/>
+  <circle cx="120" cy="100" r="7" fill="#C9CED5"/>
+  <g font-family="IBM Plex Sans" font-size="11.5" fill="#9AA1AA" text-anchor="middle">
+  <text x="120" y="80" fill="#ECEEF1" font-weight="600">heute</text>
+  <circle cx="175" cy="100" r="6" fill="#0C0D0F" stroke="#E0A441" stroke-width="2.5"/><text x="175" y="130">Handy</text><text x="175" y="146" fill="#E0A441">Frist läuft</text>
+  <circle cx="235" cy="100" r="6" fill="#0C0D0F" stroke="#C9CED5" stroke-width="2"/><text x="235" y="130">Strom</text>
+  <circle cx="290" cy="100" r="6" fill="#0C0D0F" stroke="#C9CED5" stroke-width="2"/><text x="290" y="130">Kfz</text>
+  <circle cx="60" cy="100" r="5" fill="#2A2E34"/><text x="60" y="130">Netflix</text></g></svg>
+  <p class="cap">Deine Verträge auf einer Zeitleiste. Gelb: Die Kündigungsfrist läuft bald ab.</p></div>
+    </div>
+    <div class="panel" role="tabpanel" id="p5" aria-labelledby="t5" hidden>
+      <div class="text"><h3 style="font-size:30px">Heute planen, morgen entspannt.</h3><p>Rechner für Rente, Kredit und Sparplan – und ein Steuer-Helfer, der das ganze Jahr Belege sammelt.</p>
+        <ul class="liste"><li>Mieten oder kaufen? Kaufprüfung für Immobilien</li><li>Schuldenplan mit Sondertilgung</li><li>Werbungskosten, Handwerker, Spenden als PDF</li></ul></div>
+      <div class="vorschau grafik"><svg viewBox="0 0 320 200" role="img" aria-label="Drei Fortschrittsringe">
+  <g font-family="IBM Plex Sans" font-size="11.5" fill="#9AA1AA" text-anchor="middle">
+  <g transform="translate(60 90)"><circle r="40" fill="none" stroke="#2A2E34" stroke-width="9"/><circle class="ring" r="40" fill="none" stroke="#C9CED5" stroke-width="9" stroke-linecap="round" stroke-dasharray="143 252" transform="rotate(-90)"/><text y="72">Notgroschen</text></g>
+  <g transform="translate(160 90)"><circle r="40" fill="none" stroke="#2A2E34" stroke-width="9"/><circle class="ring" r="40" fill="none" stroke="#8C939C" stroke-width="9" stroke-linecap="round" stroke-dasharray="204 252" transform="rotate(-90)"/><text y="72">Sparziel</text></g>
+  <g transform="translate(260 90)"><circle r="40" fill="none" stroke="#2A2E34" stroke-width="9"/><circle class="ring" r="40" fill="none" stroke="#5FC79B" stroke-width="9" stroke-linecap="round" stroke-dasharray="58 252" transform="rotate(-90)"/><text y="72">Freiheit</text></g></g></svg>
+  <p class="cap">Ziele als Ringe: Wie voll ist dein Notgroschen, wie nah dein Sparziel, wie viel deckt passives Einkommen schon?</p></div>
+    </div>
+  </div></section>
 
-<section id="download"><div class="w">
-  <div class="dl rein">
-    <h2>Bereit für den Überblick?</h2>
-    <p class="muted" style="font-size:17px;max-width:560px;margin:14px auto 0">Lade Imura kostenlos und probiere alles mit Beispieldaten aus – ohne Anmeldung.</p>
-    <div class="cta"><a class="btn" href="download/Imura_Setup.exe">⬇ Windows 10/11 (Installer)</a><a class="btn g" href="MICROSOFT_STORE_LINK">Microsoft Store</a></div>
-    <p class="muted" style="font-size:13px;margin-top:16px">Version 1.0.4 · iPhone &amp; Mac folgen</p>
-  </div>
-</div></section>
+  <section style="padding-top:0"><div class="w">
+    <div class="kopf"><span class="eyebrow">Sicherheit</span><h2>Gebaut wie ein <span class="metal">Tresor.</span></h2></div>
+    <div class="raster">
+      <div class="karte"><h3>Verschlüsselte Datenbank</h3><p>Alle Daten liegen mit SQLCipher verschlüsselt auf deinem Gerät. Der Schlüssel steckt im sicheren Speicher von Windows.</p></div>
+      <div class="karte"><h3>PIN und automatische Sperre</h3><p>Imura sperrt sich nach einer Pause oder beim Minimieren – praktisch, wenn mehrere den PC nutzen.</p></div>
+      <div class="karte"><h3>Sync nur verschlüsselt</h3><p>Mit Pro gleichst du Geräte ab. Die Daten werden verschlüsselt, bevor sie dein Gerät verlassen – auch wir können sie nicht lesen.</p></div>
+    </div>
+  </div></section>
+</main>
 
-<footer><div class="w">
-  <span>© 2026 Imura · Keine Steuer-, Rechts- oder Anlageberatung.</span>
-  <span style="display:flex;gap:18px"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="mailto:SUPPORT_EMAIL">Support</a></span>
+<!-- ============ FÜR JUNGE LEUTE ============ -->
+<main id="seite-jugend" class="seite">
+  <section class="j-start"><div class="w">
+    <span class="eyebrow rein">Für junge Leute</span>
+    <h1 class="rein d1">Das erste Gehalt kommt.<br><span class="glanz">Und dann?</span></h1>
+    <p class="lead rein d2">Niemand bringt uns bei, wie man mit Geld umgeht. Wir haben das bei unseren Mitschülern gemerkt – und bei uns selbst.</p>
+  </div></section>
+
+  <section class="j-chat-sek"><div class="w j-zwei">
+    <div class="j-text">
+      <span class="eyebrow">So fing es an</span>
+      <h2>Fragen, die jeden Tag <span class="metal">im Klassenchat</span> standen.</h2>
+      <p>Nebenjob, Ausbildung, erstes eigenes Konto – plötzlich ging es überall um Geld. Und plötzlich merkten wir, wie wenig wir alle darüber wussten. Nicht, weil jemand dumm war. Sondern weil es uns nie jemand erklärt hat.</p>
+      <p class="j-hinweis">Beispiel-Chat, so wie wir ihn oft erlebt haben.</p>
+    </div>
+    <div class="chat" aria-label="Beispiel eines Gruppenchats">
+      <div class="chat-kopf"><span class="chat-bild">12b</span><div><b>Klasse 12b</b><small>28 Mitglieder</small></div></div>
+      <div class="chat-verlauf" id="chat">
+        <div class="msg l"><small>Lena</small>Wieso krieg ich 520 € und nicht 600? Steht so im Vertrag 😭</div>
+        <div class="msg l"><small>Jonas</small>Brutto und Netto oder so? Keine Ahnung was das ist</div>
+        <div class="msg r">Netto ist das, was wirklich ankommt. Steuern und Sozialabgaben sind schon weg</div>
+        <div class="msg l"><small>Mia</small>Mein Konto ist schon wieder im Minus. Die Bank lässt mich aber trotzdem zahlen 🤷</div>
+        <div class="msg r">Das ist der Dispo. Kostet richtig Zinsen, das ist kein Gratisgeld!</div>
+        <div class="msg l"><small>Tim</small>Lohnt sich so ein ETF eigentlich oder ist das Glücksspiel?</div>
+        <div class="tippt"><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="j-warum"><div class="w">
+    <div class="j-gross rein">
+      <p>In der Schule lernen wir Gedichtanalyse und Kurvendiskussion.</p>
+      <p class="metal">Aber nicht, wie man eine Gehaltsabrechnung liest.</p>
+    </div>
+    <div class="j-drei">
+      <div class="j-karte"><span class="j-nr metal">01</span><h3>Zuhause wird selten darüber gesprochen</h3><p>Geld ist in vielen Familien ein Tabuthema. Man bekommt Taschengeld, aber keine Erklärung, wie man damit plant.</p></div>
+      <div class="j-karte"><span class="j-nr metal">02</span><h3>Im Netz versprechen alle schnellen Reichtum</h3><p>Zwischen Krypto-Tipps und „passivem Einkommen“ in Videos ist es schwer, ehrliche Infos zu finden.</p></div>
+      <div class="j-karte"><span class="j-nr metal">03</span><h3>Fehler sind am Anfang teuer</h3><p>Dispo, Ratenkauf, vergessene Abos – kleine Dinge, die sich schnell zu großen Problemen summieren.</p></div>
+    </div>
+  </div></section>
+
+  <section class="j-loesung"><div class="w j-zwei">
+    <div class="j-text">
+      <span class="eyebrow">Was wir daraus gemacht haben</span>
+      <h2>Eine App, die <span class="metal">erklärt</span> statt nur rechnet.</h2>
+      <p>Imura zeigt dir, wohin dein Geld geht – und sagt dir in einfachen Worten, was das bedeutet. Ohne Fachchinesisch, ohne Werbung, ohne dass jemand an deinen Daten verdient.</p>
+      <a class="btn s" href="#preise" style="justify-self:start">Kostenlos ausprobieren</a>
+    </div>
+    <div class="erklaer">
+      <div class="erk"><span class="erk-ic">?</span><div><b>Begriffe direkt erklärt</b><p>Tippe auf „Sparquote“, „Dispo“ oder „Notgroschen“ und Imura erklärt es dir in zwei Sätzen.</p></div></div>
+      <div class="erk"><span class="erk-ic">!</span><div><b>Warnt, bevor es knapp wird</b><p>Budget fast aufgebraucht? Konto bald im Minus? Du erfährst es vorher, nicht hinterher.</p></div></div>
+      <div class="erk"><span class="erk-ic">↗</span><div><b>Zeigt deinen Fortschritt</b><p>Notgroschen, Sparziele, erstes Depot: Du siehst, wie du Schritt für Schritt besser wirst.</p></div></div>
+    </div>
+  </div></section>
+
+  <section><div class="w">
+    <div class="kopf"><span class="eyebrow">Finanz-ABC</span><h2>Sieben Begriffe, die <span class="metal">jeder kennen sollte.</span></h2><p>Antippen zum Umdrehen.</p></div>
+    <div class="abc" id="abc">
+      <button class="wort" aria-pressed="false"><span class="in"><span class="v"><b>Brutto &amp; Netto</b><small>Antippen</small></span><span class="r">Brutto ist, was im Vertrag steht. Netto ist, was auf deinem Konto ankommt. Plane immer mit Netto.</span></span></button>
+      <button class="wort" aria-pressed="false"><span class="in"><span class="v"><b>Dispo</b><small>Antippen</small></span><span class="r">Ein Kredit, den die Bank automatisch gibt, wenn dein Konto ins Minus geht. Oft über 10 % Zinsen – kein Gratisgeld.</span></span></button>
+      <button class="wort" aria-pressed="false"><span class="in"><span class="v"><b>Budget</b><small>Antippen</small></span><span class="r">Eine Grenze, die du dir selbst setzt, z. B. 150 € für Essen gehen. Imura warnt dich, bevor du sie überschreitest.</span></span></button>
+      <button class="wort" aria-pressed="false"><span class="in"><span class="v"><b>Notgroschen</b><small>Antippen</small></span><span class="r">Geld für Unerwartetes: kaputtes Handy, Reparatur. Faustregel: drei bis sechs Monatsausgaben.</span></span></button>
+      <button class="wort" aria-pressed="false"><span class="in"><span class="v"><b>ETF</b><small>Antippen</small></span><span class="r">Ein Korb mit vielen Aktien auf einmal. Breit gestreut – kein Glücksspiel, aber auch keine Garantie. Zeit ist dein größter Vorteil.</span></span></button>
+      <button class="wort" aria-pressed="false"><span class="in"><span class="v"><b>Zinseszins</b><small>Antippen</small></span><span class="r">Zinsen auf deine Zinsen. Wer früh anfängt, auch mit kleinen Beträgen, hat später deutlich mehr.</span></span></button>
+      <button class="wort" aria-pressed="false"><span class="in"><span class="v"><b>Steuer-ID</b><small>Antippen</small></span><span class="r">Deine lebenslange Nummer beim Finanzamt. Dein Arbeitgeber braucht sie für den ersten Job.</span></span></button>
+    </div>
+  </div></section>
+
+  <section style="padding-top:0"><div class="w">
+    <div class="rechner">
+      <div style="display:grid;gap:18px">
+        <span class="eyebrow">Selbst ausprobieren</span>
+        <h2 style="font-size:clamp(28px,3.6vw,42px)">Die <span class="metal">50-30-20-Regel</span></h2>
+        <p class="muted">Die Hälfte für das Nötige, knapp ein Drittel für das Schöne, der Rest wird gespart.</p>
+        <label for="netto">Dein Netto im Monat<span class="betrag" id="netto-zahl">1.200 €</span><input type="range" id="netto" min="300" max="3000" step="50" value="1200"></label>
+      </div>
+      <div class="topf" aria-live="polite">
+        <div><span class="k"><span>50 % Nötiges · Miete, Essen, Handy</span><b id="r1">600 €</b></span><span class="tr"><i style="width:50%;background:#C9CED5"></i></span></div>
+        <div><span class="k"><span>30 % Schönes · Freizeit, Ausgehen</span><b id="r2">360 €</b></span><span class="tr"><i style="width:30%;background:#8C939C"></i></span></div>
+        <div><span class="k"><span>20 % Sparen · Notgroschen, ETF</span><b id="r3">240 €</b></span><span class="tr"><i style="width:20%;background:var(--pos)"></i></span></div>
+        <p class="muted" style="font-size:14px">Mit <b id="r4">240 €</b> im Monat hast du nach einem Jahr <b id="r5">2.880 €</b> gespart.</p>
+      </div>
+    </div>
+  </div></section>
+
+  <div class="schluss"><div class="w" style="display:grid;gap:22px;justify-items:center">
+    <h2 style="max-width:820px">Wir sind keine Bank. Wir sind Leute, die <span class="metal">es selbst lernen mussten.</span></h2>
+    <p class="muted" style="max-width:560px">Imura ersetzt keine Anlage-, Steuer- oder Rechtsberatung. Aber es hilft dir, die richtigen Fragen zu stellen.</p>
+    <a class="btn s" href="testphase.html">Testplatz sichern</a>
+  </div></div>
+</main>
+
+<!-- ============ TEAM ============ -->
+<main id="seite-team" class="seite">
+  <section class="j-start"><div class="w">
+    <span class="eyebrow rein">Team</span>
+    <h1 class="rein d1">Jung gegründet. <span class="glanz">Aus eigener Erfahrung.</span></h1>
+    <p class="lead rein d2">Hinter Imura steht ein junger Gründer, der gemerkt hat, wie wenig man über Geld lernt – und beschlossen hat, etwas dagegen zu tun.</p>
+  </div></section>
+
+  <section style="padding-top:0"><div class="w">
+    <div class="ceo rein d1">
+      <div class="ceo-bild" aria-hidden="true">ID</div>
+      <div class="ceo-text">
+        <span class="eyebrow">Gründer &amp; CEO</span>
+        <h2>I. D.</h2>
+        <blockquote>„Reich wird man nicht durch das, was man verdient – sondern durch das, was man versteht.“</blockquote>
+        <p class="muted">Imura wurde gegründet, nachdem klar wurde, wie wenig in Schule und Alltag über Geld gesprochen wird. Der Gründer entwickelt die App und entscheidet, wohin die Reise geht – zusammen mit den Rückmeldungen der Tester.</p>
+      </div>
+    </div>
+  </div></section>
+
+  <section style="padding-top:0"><div class="w">
+    <div class="prinzipien">
+      <div class="prinzip"><span class="nr metal">Warum</span><h3>Weil es keiner erklärt</h3><p>Wir haben in unserem Umfeld gesehen, wie viele mit dem ersten Gehalt überfordert sind. Imura soll helfen, bevor teure Fehler passieren.</p></div>
+      <div class="prinzip"><span class="nr metal">Wie</span><h3>Einfach und ehrlich</h3><p>Keine Tricks, keine versteckten Kosten, keine Werbung. Wir verdienen nur, wenn Imura dir so viel bringt, dass du Pro willst.</p></div>
+      <div class="prinzip"><span class="nr metal">Wohin</span><h3>Für alle Lebensphasen</h3><p>Vom Taschengeld bis zur ersten Wohnung – und für Vermieter bald mit Imura Verwaltung und dem Mieterportal.</p></div>
+    </div>
+  </div></section>
+
+  <section style="padding-top:0"><div class="w">
+    <blockquote class="zitat" style="margin:0">„Ich baue die App, die ich selbst mit 16 gebraucht hätte.“<footer>— I. D., Gründer</footer></blockquote>
+  </div></section>
+
+  <div class="schluss"><div class="w" style="display:grid;gap:22px;justify-items:center">
+    <h2 style="max-width:760px">Mitmachen? <span class="metal">Werde Tester.</span></h2>
+    <p class="muted" style="max-width:560px">Du willst Imura vor allen anderen ausprobieren und mitbestimmen, was als Nächstes kommt? Melde dich für die Testphase an.</p>
+    <a class="btn s" href="testphase.html">Für die Testphase bewerben</a>
+  </div></div>
+</main>
+
+<!-- ============ PREISE ============ -->
+<main id="seite-preise" class="seite">
+  <section><div class="w">
+    <div class="kopf rein"><span class="eyebrow">Preise</span><h2>Kostenlos starten. <span class="metal">Pro,</span> wenn du mehr willst.</h2><p>Alle Preise inklusive Mehrwertsteuer. Bezahlung sicher über Stripe.</p></div>
+    <div class="preise">
+      <div class="preis rein d1"><h3>Kostenlos</h3><div class="betrag">0 €</div><p class="muted">Für den Einstieg und um Imura kennenzulernen.</p><ul><li>Konten, Buchungen, Budgets</li><li>Depot mit Kursen</li><li>Eine Immobilie</li><li>Demo mit Beispieldaten</li></ul><a class="btn g" href="testphase.html">Testplatz sichern</a></div>
+      <div class="preis top rein d2"><span class="badge">Beliebt</span><h3>Pro Jahr</h3><div class="betrag">34,99 € <small>/ Jahr</small></div><p class="muted">Nur 2,92 € im Monat. Jährlich kündbar.</p><ul><li>Alles aus Kostenlos</li><li>Online-Banking-Abruf</li><li>Geräte-Sync, verschlüsselt</li><li>Unbegrenzt Immobilien und Budgets</li><li>Steuer-Helfer und Anlage V</li></ul><a class="btn s" href="testphase.html">Ab dem Start</a></div>
+      <div class="preis rein d3"><h3>Pro einmalig</h3><div class="betrag">89,99 € <small>einmalig</small></div><p class="muted">Einmal zahlen, dauerhaft nutzen.</p><ul><li>Alles aus Pro</li><li>Alle künftigen Updates</li><li>Kein Abo</li></ul><a class="btn g" href="testphase.html">Ab dem Start</a></div>
+      <div class="preis vermieter rein d4"><span class="status"><i></i>In Planung</span><h3>Für Vermieter</h3><p class="muted">Zwei Apps, die zusammengehören und sich mit Imura abgleichen.</p>
+        <div class="vm"><b>Imura Verwaltung</b><span>Mieter, Nebenkosten und Schriftverkehr für mehrere Objekte.</span></div>
+        <div class="vm"><b>Imura Mieterportal</b><span>Deine Mieter sehen Abrechnungen, melden Schäden und erhalten Dokumente.</span></div>
+        <p class="vm-preis">Preis folgt</p>
+        <a class="btn g" href="mailto:support.finanzimmo@gmail.com?subject=Imura%20f%C3%BCr%20Vermieter">Benachrichtigen lassen</a></div>
+
+    </div>
+  </div></section>
+
+  <section style="padding-top:0"><div class="w">
+    <div class="kopf"><span class="eyebrow">Häufige Fragen</span><h2>Gut zu wissen</h2></div>
+    <div class="faq">
+      <details><summary>Wo liegen meine Daten?</summary><p>Verschlüsselt auf deinem Gerät. Nur wenn du den Geräte-Sync nutzt, werden sie verschlüsselt übertragen – lesen kann sie außer dir niemand.</p></details>
+      <details><summary>Kann ich Pro wieder kündigen?</summary><p>Ja, das Jahresabo ist jährlich kündbar. Deine Daten bleiben danach erhalten und nutzbar.</p></details>
+      <details><summary>Brauche ich ein Konto?</summary><p>Nein. Imura läuft komplett ohne Anmeldung. Ein kostenloses Konto brauchst du nur für Pro und den Abgleich zwischen Geräten.</p></details>
+      <details><summary>Wie erreiche ich den Support?</summary><p>Schreib uns an <a href="mailto:support.finanzimmo@gmail.com">support.finanzimmo@gmail.com</a>. Wir antworten in der Regel innerhalb von zwei Werktagen.</p></details>
+      <details><summary>Ist Imura eine Anlageberatung?</summary><p>Nein. Imura hilft dir, den Überblick zu behalten und Zusammenhänge zu verstehen. Es ersetzt keine Steuer-, Rechts- oder Anlageberatung.</p></details>
+      <details><summary>Wann kommen Imura Verwaltung und das Mieterportal?</summary><p>Beide sind in Planung und gehören zusammen: Die Verwaltung für dich als Vermieter, das Portal für deine Mieter. Wer sich für die Testphase anmeldet, erfährt es zuerst.</p></details>
+    </div>
+  </div></section>
+</main>
+
+<!-- ============ ÜBER IMURA ============ -->
+<main id="seite-ueber" class="seite">
+  <section><div class="w">
+    <div class="kopf rein"><span class="eyebrow">Über Imura</span><h2>Wie aus einer Tabelle <span class="metal">eine App</span> wurde.</h2></div>
+    <div class="geschichte">
+      <div class="zeit rein d1" aria-label="Zeitstrahl">
+        <div><span>Am Anfang</span><b>Eine Excel-Tabelle</b><p>Konten, Depot und eine Wohnung – verteilt auf Tabellen, Bank-Apps und einen Ordner voller Zettel.</p></div>
+        <div><span>Die Idee</span><b>Alles an einem Ort</b><p>Warum gibt es keine App, die das zusammenbringt – und dabei die Daten nicht verkauft?</p></div>
+        <div><span>Die Arbeit</span><b>Abende und Wochenenden</b><p>Schritt für Schritt entstanden Konten, Depot, Immobilien, Verträge und der Steuer-Helfer.</p></div>
+        <div><span>Heute</span><b>Imura</b><p>Eine App, die nicht nur Zahlen zeigt, sondern erklärt, was sie bedeuten.</p></div>
+      </div>
+      <div class="text rein d2">
+        <p>Imura ist entstanden, weil der Überblick fehlte. Das Geld lag auf mehreren Konten, das Depot in einer anderen App, die Mieteinnahmen in einer Tabelle und die Verträge in einem Ordner. Am Monatsende war die Frage immer dieselbe: Wo stehe ich eigentlich?</p>
+        <p>Es gab Apps für Teile davon – aber keine, die alles zusammenbringt, verständlich bleibt und die Daten dort lässt, wo sie hingehören: beim Menschen, dem sie gehören. Also wurde aus der eigenen Tabelle nach und nach eine eigene App.</p>
+        <p>Der Name Imura steht für Ruhe im Kopf. Wer weiß, wo er finanziell steht, trifft bessere Entscheidungen – und schläft besser.</p>
+      </div>
+    </div>
+  </div></section>
+
+  <section style="padding-top:0"><div class="w">
+    <div class="kopf"><span class="eyebrow">Philosophie</span><h2>Wofür Imura <span class="metal">steht.</span></h2></div>
+    <div class="prinzipien">
+      <div class="prinzip rein d1"><span class="nr metal">01</span><h3>Verstehen vor Optimieren</h3><p>Erst wenn du verstehst, woher dein Geld kommt und wohin es geht, kannst du gute Entscheidungen treffen. Imura erklärt, statt zu belehren.</p></div>
+      <div class="prinzip rein d2"><span class="nr metal">02</span><h3>Deine Daten, deine Sache</h3><p>Keine Werbung, kein Tracking, kein Datenverkauf. Imura verdient Geld nur mit Pro – nicht mit dir.</p></div>
+      <div class="prinzip rein d3"><span class="nr metal">03</span><h3>Einfach, aber ehrlich</h3><p>Klare Sprache und keine geschönten Zahlen. Wenn etwas knapp wird, sagt Imura es dir – freundlich, aber deutlich.</p></div>
+      <div class="prinzip rein d4"><span class="nr metal">04</span><h3>Für alle Lebensphasen</h3><p>Vom ersten Gehalt über das erste Depot bis zur ersten Wohnung: Imura wächst mit dir mit.</p></div>
+    </div>
+  </div></section>
+
+  <section style="padding-top:0"><div class="w">
+    <div class="jugend">
+      <div class="text"><span class="eyebrow">Für junge Menschen</span><h2 style="font-size:clamp(28px,3.6vw,44px)">Finanzen lernt man nicht in der Schule. <span class="metal">Aber mit Imura.</span></h2>
+        <p>Viele bekommen ihr erstes Gehalt, ohne je gelernt zu haben, was ein Budget ist, wie ein ETF funktioniert oder warum ein Notgroschen wichtig ist. Genau da wollen wir helfen.</p>
+        <p>Imura zeigt dir von Anfang an, wohin dein Geld geht – und erklärt die Begriffe dahinter in einfachen Worten. Ohne Druck, ohne Fachchinesisch, ohne dass jemand an dir verdient.</p>
+        <a class="btn g" href="#jugend" style="justify-self:start">Mehr dazu: Für junge Leute</a></div>
+      <div class="lernen">
+        <div class="lern"><span class="n">1</span><div><b>Überblick bekommen</b><small>Was kommt rein, was geht raus – auf einen Blick.</small></div></div>
+        <div class="lern"><span class="n">2</span><div><b>Budget setzen</b><small>Grenzen, die warnen, bevor das Konto leer ist.</small></div></div>
+        <div class="lern"><span class="n">3</span><div><b>Notgroschen aufbauen</b><small>Drei bis sechs Monatsausgaben als Sicherheit.</small></div></div>
+        <div class="lern"><span class="n">4</span><div><b>Sparen und anlegen verstehen</b><small>Was ein ETF ist und warum Zeit dein größter Vorteil ist.</small></div></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section style="padding-top:0"><div class="w">
+    <blockquote class="zitat" style="margin:0">„Geld soll kein Thema sein, vor dem man Angst hat. Es soll ein Werkzeug sein, das man versteht.“<footer>— Leitgedanke von Imura</footer></blockquote>
+  </div></section>
+
+  <div class="schluss"><div class="w" style="display:grid;gap:22px;justify-items:center">
+    <h2 style="max-width:760px">Mach den ersten Schritt zu <span class="metal">deinem Überblick.</span></h2>
+    <div class="cta" style="justify-content:center"><a class="btn s" href="testphase.html">Testplatz sichern</a></div>
+  </div></div>
+</main>
+
+<footer class="fuss"><div class="w">
+  <a class="logo" href="#start" style="font-size:18px"><svg width="24" height="24"><use href="#logo"/></svg><span class="metal">imura</span></a>
+  <span>Keine Steuer-, Rechts- oder Anlageberatung.</span>
+  <span><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="agb.html">AGB</a> · <a href="widerruf.html">Widerruf</a> · <a href="mailto:support.finanzimmo@gmail.com">Kontakt</a></span>
 </div></footer>
 
+<div class="mobilnav" aria-label="Navigation unten"><a href="#start">Start</a><a href="#funktionen">Funktionen</a><a href="#jugend">Jung</a><a href="#team">Team</a><a href="#preise">Preise</a><a href="#ueber">Über</a></div>
+
 <script>
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('an');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.rein').forEach((el,i)=>{el.style.transitionDelay=(i%3)*80+'ms';io.observe(el)});
+const seiten=['start','funktionen','jugend','team','preise','ueber'];
+const ruhig=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Scroll-Übergang: Kachel "Gesamtvermögen" wird zur Kreditkarte
+const morph=document.getElementById('morph'),mk=document.getElementById('mkarte'),rest=document.querySelector('.m-rest');
+const texte=[...document.querySelectorAll('.mt')];
+const lerp=(a,b,t)=>a+(b-a)*t,c01=t=>Math.max(0,Math.min(1,t)),ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+function morphen(){
+  if(!morph||!morph.offsetParent)return;
+  const r=morph.getBoundingClientRect(),hoehe=morph.offsetHeight-innerHeight*.9;
+  const p=ruhig?1:c01(-r.top/hoehe);
+  const a=ease(c01(p/.3)),m=ease(c01((p-.3)/.32)),u=c01((p-.62)/.38);
+  const schmal=innerWidth<820;
+  const kb=Math.min(420,innerWidth*.86),kh=kb/1.586;
+  rest.style.setProperty('--ab',a);
+  mk.style.setProperty('--b',lerp(300,kb,m)+'px');
+  mk.style.setProperty('--h',lerp(300,kh,m)+'px');
+  mk.style.setProperty('--v',1-c01(m*2));
+  mk.style.setProperty('--k',c01(m*2-1));
+  mk.style.setProperty('--rx',(lerp(0,12,m)-u*10)+'deg');
+  mk.style.setProperty('--ry',(lerp(0,-22,m)+u*14)+'deg');
+  mk.style.setProperty('--rz',(lerp(0,-4,m)+u*4)+'deg');
+  mk.style.setProperty('--tx',schmal?'0px':(-u*Math.min(260,innerWidth*.2))+'px');
+  mk.style.setProperty('--gl',(-80+m*160)+'%');
+  mk.style.setProperty('--ty',schmal?(-u*Math.min(190,innerHeight*.24))+'px':'0px');
+  mk.style.setProperty('--sk',schmal?1-u*.22:1);
+  mk.style.borderRadius=lerp(22,20,m)+'px';
+  document.querySelector('.m-umsaetze').style.setProperty('--u',u);
+  texte.forEach(t=>t.classList.toggle('an',p>=+t.dataset.ab&&p<+t.dataset.bis));
+}
+addEventListener('scroll',morphen,{passive:true});addEventListener('resize',morphen);
+addEventListener('hashchange',()=>setTimeout(morphen,50));morphen();
+
+// Kreditkarte: neigt sich zur Maus, Klick dreht sie um
+const karte=document.getElementById('karte');
+if(karte){
+  const raum=karte.parentElement;
+  raum.addEventListener('pointermove',e=>{if(ruhig||karte.classList.contains('dreh'))return;const r=raum.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;karte.style.transform=`rotateY(${x*24}deg) rotateX(${-y*18}deg)`;karte.querySelectorAll('.kk-seite').forEach(s=>s.style.setProperty('--glanz',(x*160)+'%'));});
+  raum.addEventListener('pointerleave',()=>{if(!karte.classList.contains('dreh'))karte.style.transform='';});
+  const drehen=()=>{karte.style.transform='';karte.classList.toggle('dreh');};
+  karte.addEventListener('click',drehen);
+  karte.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();drehen();}});
+}
+
+// Klassenchat: Nachrichten erscheinen nacheinander, sobald man ihn sieht
+const chat=document.getElementById('chat');
+if(chat){
+  const teile=[...chat.children];let gestartet=false;
+  const start=()=>{if(gestartet)return;gestartet=true;if(ruhig){teile.forEach(t=>t.classList.add('zeig'));return;}
+    teile.forEach((t,i)=>setTimeout(()=>t.classList.add('zeig'),300+i*900));};
+  new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting))start();},{threshold:.3}).observe(chat);
+  // Falls der Chat nie sichtbar wird (z. B. Vorschaubild): nach kurzer Zeit alles zeigen
+  setTimeout(()=>{if(!gestartet)teile.forEach(t=>t.classList.add('zeig'));},6000);
+}
+
+
+// Zitate wechseln automatisch, Punkte zum Auswählen
+const zts=[...document.querySelectorAll('.zt')],ztp=document.querySelector('.zt-punkte');
+if(zts.length&&ztp){let zi=0;const knoepfe=zts.map((z,i)=>{const b=document.createElement('button');b.setAttribute('role','tab');b.setAttribute('aria-label','Zitat '+(i+1));b.addEventListener('click',()=>{zeigeZitat(i);});ztp.appendChild(b);return b;});
+  function zeigeZitat(i){zi=i;zts.forEach((z,j)=>z.classList.toggle('an',j===i));knoepfe.forEach((b,j)=>b.setAttribute('aria-selected',j===i));}
+  zeigeZitat(0);if(!ruhig)setInterval(()=>zeigeZitat((zi+1)%zts.length),7000);}
+
+// Finanz-ABC umdrehen
+document.querySelectorAll('.wort').forEach(w=>w.addEventListener('click',()=>w.setAttribute('aria-pressed',w.getAttribute('aria-pressed')!=='true')));
+// 50-30-20
+const eur=v=>Math.round(v).toLocaleString('de-DE')+' €';
+const netto=document.getElementById('netto');
+function rechne(){const n=+netto.value;document.getElementById('netto-zahl').textContent=eur(n);document.getElementById('r1').textContent=eur(n*.5);document.getElementById('r2').textContent=eur(n*.3);document.getElementById('r3').textContent=eur(n*.2);document.getElementById('r4').textContent=eur(n*.2);document.getElementById('r5').textContent=eur(n*.2*12);}
+netto&&netto.addEventListener('input',rechne);netto&&rechne();
+function zeige(){
+  const h=(location.hash||'#start').slice(1);const s=seiten.includes(h)?h:'start';
+  seiten.forEach(x=>document.getElementById('seite-'+x).classList.toggle('an',x===s));
+  document.querySelectorAll('.links a,.mobilnav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+s?'page':'false'));
+  window.scrollTo({top:0,behavior:'instant'});
+}
+addEventListener('hashchange',zeige);zeige();
+// Reiter auf der Funktionen-Seite
+const tabs=[...document.querySelectorAll('[role=tab]')];
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>{tabs.forEach(x=>{const an=x===t;x.setAttribute('aria-selected',an);document.getElementById(x.getAttribute('aria-controls')).hidden=!an;});});
+ t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();n.click();}});});
+// Vermögen zählt hoch
+const z=document.getElementById('zaehler');
+if(z&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const ziel=418321,t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-p,3);z.textContent=Math.round(ziel*e).toLocaleString('de-DE')+' €';if(p<1)requestAnimationFrame(f);})(t0);}
+
+// Seite ist jetzt sichtbar: Übergang einmal berechnen (zeigt den Titel)
+morphen();addEventListener('hashchange',()=>requestAnimationFrame(morphen));
 </script>
-<script>document.querySelectorAll(".galerie img").forEach(i=>i.addEventListener("error",()=>i.closest("figure").classList.add("fehlt")));</script>
 
 </body>
 </html>
