@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testphase – Imura</title>
+<meta name="description" content="Imura startet in kleinen Wellen. Bewirb dich für einen Testplatz und gestalte die App mit.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{--bg:#0F1113;--surface:#181B1F;--surface2:#22262B;--ink:#E9ECEF;--muted:#9AA1AA;--line:#2A2E34;--brand:#C9CED5;--pos:#5FC79B;--neg:#E8806A;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:17px;line-height:1.6}
+.w{max-width:1040px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;margin:0;line-height:1.08}
+h1{font-size:clamp(40px,7vw,76px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(28px,4vw,42px);font-weight:700;margin-bottom:14px}
+h3{font-size:22px;font-weight:700}
+.muted{color:var(--muted)}
+.metal{background:linear-gradient(100deg,#8E959F 0%,#FFFFFF 30%,#A9B0B9 55%,#F2F4F6 80%,#8E959F 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:glanz 6s linear infinite}
+@keyframes glanz{to{background-position:-220% 0}}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:none;padding:0 28px}
+.logo{display:flex;gap:10px;align-items:center;font-family:"Bricolage Grotesque",sans-serif;font-weight:300;font-size:22px;letter-spacing:.16em;text-decoration:none;color:var(--ink)}.logo svg{flex:none}
+nav a.z{color:var(--muted);text-decoration:none;font-size:15px}
+.btn{display:inline-flex;align-items:center;gap:10px;font:inherit;font-weight:700;border:0;background:linear-gradient(135deg,#F2F4F6,#AEB5BE);color:#121417;border-radius:14px;padding:15px 26px;text-decoration:none;cursor:pointer}
+.btn:disabled{opacity:.6;cursor:default}
+section{padding:90px 0}
+.held{padding:110px 0 70px;text-align:center}
+.held p{max-width:640px;margin:22px auto 32px;font-size:20px}
+.eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);border:1px solid var(--line);border-radius:99px;padding:6px 14px;margin-bottom:22px}
+.wellen{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:36px;position:relative}
+.welle{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.welle.jetzt{border-color:#C9CED5;box-shadow:0 0 0 1px #C9CED5,0 20px 60px rgba(201,206,213,.12)}
+.welle .nr{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.welle .tag{align-self:flex-start;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--surface2);color:var(--muted)}
+.welle.jetzt .tag{background:#C9CED5;color:#121417}
+.welle.zu .tag{background:color-mix(in srgb,var(--pos) 20%,transparent);color:var(--pos)}
+.platz{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:auto}
+.platz i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8E959F,#F2F4F6);transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.welle small{color:var(--muted);font-size:14px}
+.drei{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.k{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px}
+.k b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:20px;margin-bottom:6px}
+.form{display:grid;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:30px;margin-top:30px}
+.form label.f{display:grid;gap:6px;font-weight:600;font-size:15px}
+.form input,.form select,.form textarea{font:inherit;font-weight:400;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%}
+.form textarea{min-height:90px;resize:vertical}
+.form input:focus,.form select:focus,.form textarea:focus{outline:2px solid var(--brand);outline-offset:1px}
+.zwei{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+.ok{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted)}
+.ok input{width:auto;margin-top:4px}
+.hp{position:absolute;left:-9999px}
+.meldung{font-size:15px;margin:0}.meldung.f{color:var(--neg)}.meldung.g{color:var(--pos)}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;font-weight:600}
+footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--muted);font-size:14px}
+footer a{color:var(--muted)}
+.rein{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rein.da{opacity:1;transform:none}
+@media (max-width:860px){.wellen{grid-template-columns:1fr 1fr}.drei{grid-template-columns:1fr}}
+@media (max-width:560px){.wellen,.zwei{grid-template-columns:1fr}section{padding:64px 0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rein{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav><div class="w">
+  <a class="logo" href="index.html"><svg width="30" height="30" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="sv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7F8FA"/><stop offset=".45" stop-color="#B4BAC2"/><stop offset=".7" stop-color="#E6E9ED"/><stop offset="1" stop-color="#868D97"/></linearGradient></defs><rect width="512" height="512" rx="116" fill="#1D2025"/><rect x="146" y="150" width="220" height="56" rx="28" fill="url(#sv)"/><rect x="146" y="228" width="160" height="56" rx="28" fill="url(#sv)" opacity=".7"/><rect x="146" y="306" width="100" height="56" rx="28" fill="url(#sv)" opacity=".45"/></svg><span class="metal">imura</span></a>
+  <a class="z" href="index.html">← Zur Startseite</a>
+</div></nav>
+
+<header class="held"><div class="w">
+  <span class="eyebrow">Testphase · in Wellen</span>
+  <h1>Erst wenige.<br><span class="metal">Dafür richtig.</span></h1>
+  <p class="muted">Imura startet nicht für alle auf einmal. Wir laden Tester in kleinen Wellen ein, hören zu, verbessern – und öffnen erst dann die nächste Welle.</p>
+  <a class="btn" href="#bewerben">Testplatz sichern</a>
+</div></header>
+
+<section style="padding-top:20px"><div class="w">
+  <h2 class="rein">Zwei Wellen. Höchstens drei.</h2>
+  <p class="muted rein">Jede Welle startet erst, wenn die Rückmeldungen der vorherigen eingebaut sind.</p>
+  <div class="wellen" id="wellen">
+    <div class="welle rein" data-w="1"><span class="nr">Welle 1</span><h3>Die ersten 20</h3><span class="tag">–</span><p class="muted" style="margin:0;font-size:15px">Ein kleiner Kreis. Die gröbsten Fehler finden.</p><div class="platz"><i></i></div><small>20 Plätze</small></div>
+    <div class="welle rein" data-w="2"><span class="nr">Welle 2</span><h3>100 Tester</h3><span class="tag">–</span><p class="muted" style="margin:0;font-size:15px">Junge Leute, Vermieter, Anleger. Ist Imura verständlich und alltagstauglich?</p><div class="platz"><i></i></div><small>100 Plätze</small></div>
+    <div class="welle rein" data-w="3"><span class="nr">Welle 3 · falls nötig</span><h3>Bis zu 1.000</h3><span class="tag">–</span><p class="muted" style="margin:0;font-size:15px">Letzter Härtetest vor dem Start.</p><div class="platz"><i></i></div><small>bis 1.000 Plätze</small></div>
+    <div class="welle rein" data-w="4"><span class="nr">Danach</span><h3>Start für alle</h3><span class="tag">Später</span><p class="muted" style="margin:0;font-size:15px">Öffentlicher Download und Imura Pro.</p></div>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <h2 class="rein">Was du als Tester bekommst</h2>
+  <div class="drei">
+    <div class="k rein"><b>Früher Zugang</b><span class="muted">Du nutzt Imura vor allen anderen – mit persönlichem Einladungscode.</span></div>
+    <div class="k rein"><b>Echte Mitsprache</b><span class="muted">Deine Rückmeldungen entscheiden, was bis zum Start besser wird.</span></div>
+    <div class="k rein"><b>Ein Dankeschön</b><span class="muted">Aktive Tester bekommen zum Start Imura Pro ein Jahr geschenkt.</span></div>
+  </div>
+</div></section>
+
+<section id="bewerben"><div class="w" style="max-width:760px">
+  <h2 class="rein">Für einen Testplatz bewerben</h2>
+  <p class="muted rein">Kurz ausfüllen. Wenn deine Welle startet, bekommst du deinen persönlichen Einladungscode per E-Mail. Kein Spam, versprochen.</p>
+  <form class="form rein" id="bewerbung" novalidate>
+    <div class="zwei">
+      <label class="f">Vorname<input type="text" id="name" maxlength="60" autocomplete="given-name"></label>
+      <label class="f">E-Mail<input type="email" id="email" maxlength="120" autocomplete="email"></label>
+    </div>
+    <div class="zwei">
+      <label class="f">Was trifft auf dich zu?<select id="gruppe"><option value="">Bitte wählen</option><option value="jung">Schule, Ausbildung, Studium</option><option value="beruf">Berufstätig</option><option value="vermieter">Ich vermiete Wohnungen</option><option value="anleger">Ich investiere (Aktien/ETFs)</option></select></label>
+      <label class="f">Wie bist du auf Imura gekommen?<select id="quelle"><option value="">Bitte wählen</option><option>Freunde / Familie</option><option>Instagram</option><option>TikTok</option><option>Schule / Uni</option><option>Sonstiges</option></select></label>
+    </div>
+    <label class="f">Was nervt dich gerade am meisten an deinen Finanzen? <span class="muted" style="font-weight:400">(optional)</span><textarea id="warum" maxlength="1000"></textarea></label>
+    <input class="hp" type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="ok"><input type="checkbox" id="einw"><span>Ich bin einverstanden, dass meine Angaben für die Testphase gespeichert werden und ich dazu E-Mails bekomme. Mehr in der <a href="datenschutz.html" style="color:var(--brand)">Datenschutzerklärung</a>. Widerruf jederzeit per E-Mail. Unter 16? Bitte frag vorher deine Eltern.</span></label>
+    <div><button class="btn" type="submit" id="knopf">Bewerbung absenden</button></div>
+    <p class="meldung" id="meldung" role="status"></p>
+  </form>
+  <p class="muted" style="font-size:15px;margin-top:18px">Schon einen Code? <a href="einladung.html" style="color:var(--brand)">Hier einlösen.</a></p>
+</div></section>
+
+<section style="padding-top:0"><div class="w" style="max-width:760px">
+  <h2 class="rein">Fragen</h2>
+  <details><summary>Warum nicht einfach für alle?</summary><p class="muted">Imura verwaltet Geld. Da soll alles stimmen. Kleine Wellen heißen: Fehler früh finden, bevor viele betroffen sind.</p></details>
+  <details><summary>Kostet der Test etwas?</summary><p class="muted">Nein. Die Testphase ist kostenlos und endet automatisch.</p></details>
+  <details><summary>Wann komme ich dran?</summary><p class="muted">Wir laden pro Welle nach Gruppe und Anmeldezeitpunkt ein. Du bekommst eine E-Mail, sobald du dran bist.</p></details>
+  <details><summary>Kann ich meinen Code weitergeben?</summary><p class="muted">Nein, der Code gilt nur für deine E-Mail-Adresse. Freunde können sich hier selbst bewerben.</p></details>
+</div></section>
+
+<footer><div class="w">© Imura · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="agb.html">AGB</a></div></footer>
+
+<script>
+const SB = 'https://lmuaohdcufonugfxqgcj.supabase.co/rest/v1/';
+const SBKEY = 'sb_publishable_005xXSTyTP89IxQYDR1nDA_npkWgi9v';
+const $ = id => document.getElementById(id);
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('da'); io.unobserve(e.target); } }), {threshold: .15});
+document.querySelectorAll('.rein').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 110 + 'ms'; io.observe(el); });
+
+// Stand der Wellen (nur Zahlen, keine Personendaten)
+fetch(SB + 'rpc/testphase_stand', {method: 'POST', headers: {apikey: SBKEY, 'Content-Type': 'application/json'}, body: '{}'})
+  .then(r => r.ok ? r.json() : []).then(liste => (liste || []).forEach(w => {
+    const el = document.querySelector('.welle[data-w="' + w.welle + '"]'); if (!el) return;
+    const frei = Math.max(0, w.plaetze - w.vergeben);
+    el.classList.toggle('jetzt', w.status === 'offen'); el.classList.toggle('zu', w.status === 'voll');
+    el.querySelector('.tag').textContent = w.status === 'offen' ? 'Läuft jetzt' : w.status === 'voll' ? 'Voll' : 'Bald';
+    el.querySelector('small').textContent = w.status === 'voll' ? w.plaetze + ' Plätze · alle vergeben' : frei + ' von ' + w.plaetze.toLocaleString('de-DE') + ' Plätzen frei';
+    setTimeout(() => { el.querySelector('.platz i').style.width = Math.min(100, w.vergeben / w.plaetze * 100) + '%'; }, 300);
+  })).catch(() => {});
+
+$('bewerbung').addEventListener('submit', e => {
+  e.preventDefault();
+  const m = $('meldung'); m.className = 'meldung f';
+  const name = $('name').value.trim(), email = $('email').value.trim().toLowerCase();
+  if (name.length < 2) { m.textContent = 'Bitte gib deinen Vornamen ein.'; return; }
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { m.textContent = 'Bitte prüfe deine E-Mail-Adresse.'; return; }
+  if (!$('gruppe').value) { m.textContent = 'Bitte wähle aus, was auf dich zutrifft.'; return; }
+  if (!$('einw').checked) { m.textContent = 'Bitte setze den Haken bei der Einwilligung.'; return; }
+  const fertig = () => { m.className = 'meldung g'; m.textContent = 'Danke, ' + name + '! Deine Bewerbung ist da. Wenn deine Welle startet, bekommst du deinen Code per E-Mail.'; $('knopf').disabled = true; };
+  if ($('website').value) { fertig(); return; }
+  $('knopf').disabled = true; m.className = 'meldung'; m.textContent = 'Wird gesendet …';
+  fetch(SB + 'tester_bewerbungen', {method: 'POST', headers: {apikey: SBKEY, 'Content-Type': 'application/json', Prefer: 'return=minimal'},
+    body: JSON.stringify({name, email, gruppe: $('gruppe').value, quelle: $('quelle').value || null, warum: $('warum').value.trim() || null, einwilligung: true})})
+    .then(r => { if (r.ok || r.status === 409) fertig(); else throw new Error(r.status); })
+    .catch(() => { m.className = 'meldung f'; m.textContent = 'Senden hat nicht geklappt. Bitte gleich noch einmal versuchen.'; $('knopf').disabled = false; });
+});
+</script>
+</body>
+</html>
