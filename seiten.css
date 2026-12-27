@@ -42,7 +42,7 @@ section{padding-block:clamp(56px,8vw,112px)}
 .auftakt{text-align:center;display:grid;justify-items:center;gap:22px;padding-block:clamp(52px,7vw,100px) clamp(36px,4vw,56px)}
 .auftakt h1{max-width:980px}.auftakt p{max-width:560px;text-wrap:balance}
 .angebot{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding-block:0}
-.angebot article{scroll-margin-top:90px}
+.knoepfe{display:flex;flex-wrap:wrap;gap:12px}
 .fin{grid-column:1/-1;border-radius:32px;overflow:hidden;background:var(--blauflaeche);color:#fff;display:grid;grid-template-columns:1fr 1.5fr;gap:40px;padding:clamp(24px,4vw,52px) 0 0 clamp(24px,4vw,52px)}
 .fin .text,.ver .text{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
 .fin .text{padding-bottom:clamp(24px,4vw,52px)}
@@ -55,7 +55,7 @@ section{padding-block:clamp(56px,8vw,112px)}
 .ver .text p{max-width:440px}
 .haus{display:block;width:100%;height:clamp(170px,22vw,270px);margin-top:auto}
 .ver .haus{padding-top:20px}
-.plan{padding:28px;min-height:230px;display:flex;flex-direction:column;gap:8px}
+.plan{text-decoration:none;transition:transform .25s,border-color .25s;padding:28px;min-height:230px;display:flex;flex-direction:column;gap:8px}
 .plan .kopfreihe{justify-content:space-between;align-items:flex-start;margin-bottom:auto}
 .plan h2{font-size:26px}
 @media (max-width:900px){.angebot{grid-template-columns:1fr 1fr}.ver{grid-column:1/-1}.fin{grid-template-columns:1fr}}
@@ -81,12 +81,12 @@ section{padding-block:clamp(56px,8vw,112px)}
 .seite{display:none}
 .seite.an{display:block;animation:ein .45s cubic-bezier(.2,.8,.2,1)}
 @keyframes ein{from{opacity:.001;transform:translateY(14px)}}
-@media (prefers-reduced-motion:reduce){.seite.an{animation:none}.btn,.weg{transition:none}}
+@media (prefers-reduced-motion:reduce){.seite.an{animation:none}.btn,.weg,.plan{transition:none}}
 .kopftext{display:grid;gap:14px;max-width:760px;margin-bottom:44px}
 .wege{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 @media (max-width:900px){.wege{grid-template-columns:1fr 1fr}}@media (max-width:560px){.wege{grid-template-columns:1fr}}
 .weg{padding:28px;min-height:190px;display:flex;flex-direction:column;gap:8px;text-decoration:none;transition:transform .25s,border-color .25s}
-.weg:hover{transform:translateY(-4px);border-color:#A9B4C8}
+.weg:hover,.plan:hover{transform:translateY(-4px);border-color:#A9B4C8}
 .weg p{color:var(--leise)}.weg span{margin-top:auto;padding-top:14px;font-weight:600;color:#1F57E0}
 .zurueck{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:#1F57E0;text-decoration:none;margin-bottom:20px}
 .satz{background:#fff;border:2px solid var(--blau);border-radius:14px;padding:14px 18px;font-weight:500;font-size:18px}
@@ -105,3 +105,17 @@ section{padding-block:clamp(56px,8vw,112px)}
 .fuss nav{display:flex;flex-wrap:wrap;gap:0 24px}
 .fuss nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
 .fuss a:hover{color:var(--tinte)}
+
+/* Ablauf (Imura Portal) und Seiten für geplante Apps */
+.ablauf{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:28px 40px;counter-reset:a}
+.ablauf li{counter-increment:a;display:grid;gap:8px;align-content:start}
+.ablauf li::before{content:counter(a);width:44px;height:44px;border-radius:14px;background:var(--tinte);color:#fff;display:grid;place-items:center;font-weight:700;margin-bottom:10px}
+@media (max-width:760px){.ablauf{grid-template-columns:1fr}}
+.vorhaben{padding:28px;display:grid;gap:8px;align-content:start}
+.stapel{position:relative;width:min(100%,440px);aspect-ratio:1.5;margin:28px auto}
+.stapel>*{position:absolute;inset:0;border-radius:28px;border:1px solid var(--linie);background:#fff}
+.stapel i:first-child{background:var(--blau);border:0;transform:rotate(7deg)}
+.stapel i{background:#DCE6FF;transform:rotate(-4deg)}
+.stapel div{padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 24px 60px -32px rgba(20,22,26,.35)}
+.stapel b{font-size:clamp(24px,3vw,34px);line-height:1.15;letter-spacing:-.02em}
+.stapel small{font-size:14.5px;color:var(--leise)}

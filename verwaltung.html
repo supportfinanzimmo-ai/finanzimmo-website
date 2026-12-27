@@ -17,10 +17,10 @@
 <link rel="stylesheet" href="seiten.css">
 </head>
 <body class="mit-unten">
-<div class="familie"><div><a class="alle" href="index.html">Alle Imura-Apps</a><div class="apps"><a href="finanzen.html">Finanzen</a><a href="verwaltung.html" aria-current="page">Verwaltung</a><a href="index.html#buchhaltung">Buchhaltung</a><a href="index.html#karteikarte">Karteikarte</a></div></div></div>
+<div class="familie"><div><a class="alle" href="index.html">Alle Imura-Apps</a><div class="apps"><a href="finanzen.html">Finanzen</a><a href="verwaltung.html" aria-current="page">Verwaltung</a><a href="buchhaltung.html">Buchhaltung</a><a href="karteikarte.html">Karteikarte</a></div></div></div>
 <header class="kopfzeile"><div>
   <a class="marke" href="#start"><svg width="30" height="30" viewBox="0 0 512 512" aria-hidden="true" class="zeichen"><defs><linearGradient id="g8" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7F8FA"></stop><stop offset=".45" stop-color="#B4BAC2"></stop><stop offset=".7" stop-color="#E6E9ED"></stop><stop offset="1" stop-color="#868D97"></stop></linearGradient></defs><rect width="512" height="512" rx="116" fill="#1D2025"></rect><rect x="150" y="150" width="212" height="56" rx="28" fill="url(#g8)" opacity="1"></rect><rect x="150" y="226" width="56" height="136" rx="28" fill="url(#g8)" opacity="0.7"></rect><rect x="226" y="226" width="136" height="136" rx="40" fill="url(#g8)" opacity="0.45"></rect></svg>Imura Verwaltung</a>
-  <nav class="links" aria-label="Imura Verwaltung"><a href="#start">Start</a><a href="#funktionen">Funktionen</a><a href="#mieterportal">Mieterportal</a><a href="#koppeln">Mit Finanzen koppeln</a></nav>
+  <nav class="links" aria-label="Imura Verwaltung"><a href="#start">Start</a><a href="#funktionen">Funktionen</a><a href="#portal">Imura Portal</a><a href="#koppeln">Mit Finanzen koppeln</a></nav>
 </div></header>
 
 <main id="seite-start" class="seite an">
@@ -107,11 +107,16 @@
   </section>
 </main>
 
-<main id="seite-mieterportal" class="seite">
+<main id="seite-portal" class="seite">
   <section class="w paar">
-    <div class="text"><h2>Deine Mieter bekommen <span class="v">ihr eigenes Portal.</span></h2><p class="gross leise">Eine Webseite nur für deine Mieter. Du lädst sie mit einem Brief und QR-Code ein.</p>
-      <ul class="haken"><li>Schäden mit Fotos melden</li><li>Zählerstände eintragen, du prüfst sie vor der Übernahme</li><li>Nachrichten schreiben und freigegebene Dokumente abrufen</li></ul></div>
+    <div class="text"><span class="status">Gehört zu Imura Verwaltung</span><h2>Imura Portal. <span class="v">Für deine Mieter.</span></h2><p class="gross leise">Eine eigene Webseite, auf der deine Mieter alles selbst erledigen. Du siehst es direkt in Imura Verwaltung.</p>
+      <ul class="haken"><li>Schäden mit Fotos melden</li><li>Zählerstände eintragen</li><li>Nachrichten schreiben</li><li>Freigegebene Dokumente abrufen</li></ul>
+      <a class="btn" href="mailto:support.finanzimmo@gmail.com?subject=Imura%20Portal">Zum Start benachrichtigen</a></div>
     <div class="portal"><div class="telefon"><h3>Hallo Frau Seidel</h3><div>Schaden melden<small>Mit Foto</small></div><div>Zählerstand eintragen<small>Strom, Wasser, Heizung</small></div><div>Dokumente<small>2 neue</small></div></div></div>
+  </section>
+  <section class="w" style="padding-top:0">
+    <h2 style="margin-bottom:36px">So kommen deine Mieter rein</h2>
+    <ol class="ablauf"><li><h3>Einladen</h3><p class="leise">Du druckst einen Brief mit QR-Code aus oder verschickst ihn.</p></li><li><h3>Anmelden</h3><p class="leise">Dein Mieter scannt den Code und öffnet das Portal im Browser.</p></li><li><h3>Erledigen</h3><p class="leise">Meldungen landen bei dir. Zählerstände prüfst du, bevor sie übernommen werden.</p></li></ol>
   </section>
 </main>
 
@@ -124,7 +129,7 @@
 
 <footer class="fuss"><div class="w"><span>© 2026 Imura. Keine Steuer-, Rechts- oder Anlageberatung.</span><nav aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a><a href="widerruf.html">Widerruf</a><a href="mailto:support.finanzimmo@gmail.com">Kontakt</a></nav></div></footer>
 
-<nav class="unten" aria-label="Navigation unten"><a href="#start">Start</a><a href="#funktionen">Funktionen</a><a href="#mieterportal">Portal</a><a href="#koppeln">Koppeln</a></nav>
+<nav class="unten" aria-label="Navigation unten"><a href="#start">Start</a><a href="#funktionen">Funktionen</a><a href="#portal">Portal</a><a href="#koppeln">Koppeln</a></nav>
 
 <script>
 // Jede Seite für sich, wie bei Imura Finanzen: die Adresse hinter # bestimmt, was zu sehen ist
