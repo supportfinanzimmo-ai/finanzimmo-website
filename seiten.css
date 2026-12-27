@@ -1,0 +1,121 @@
+/* Gemeinsamer Look für index.html (alle Apps) und verwaltung.html */
+:root{--bg:#F3F5F8;--karte:#fff;--linie:#E2E5EA;--tinte:#14161A;--leise:#5B6068;--blau:#2F6BFF;
+  --verlauf:linear-gradient(135deg,#14161A 0%,#34415E 45%,#2F6BFF 100%);
+  --blauflaeche:radial-gradient(120% 130% at 18% 0%,#3D7BF7 0%,#2358E8 42%,#0B1A4A 100%);color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tinte);font:17px/1.55 "Inter",system-ui,sans-serif}
+a{color:inherit}p{margin:0}
+h1,h2,h3{margin:0;line-height:1.07;letter-spacing:-.03em;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,80px);font-weight:800;letter-spacing:-.04em}
+h2{font-size:clamp(32px,4.2vw,52px);font-weight:700}
+h3{font-size:24px;font-weight:700;letter-spacing:-.015em}
+.w{max-width:1200px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.leise{color:var(--leise)}.gross{font-size:clamp(18px,1.5vw,20px)}
+.v{background:var(--verlauf);-webkit-background-clip:text;background-clip:text;color:transparent}
+:focus-visible{outline:2px solid var(--blau);outline-offset:3px;border-radius:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:12px;font-weight:600;font-size:16px;text-decoration:none;background:var(--tinte);color:#fff;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.hell{background:#fff;color:var(--tinte);border:1px solid var(--linie)}
+.zeichen{flex:none;display:block;border-radius:23%}
+.status{display:inline-block;border-radius:99px;padding:4px 12px;font-size:13px;font-weight:600;color:#3A4048;background:#EEF0F4}
+.kachel{background:var(--karte);border:1px solid var(--linie);border-radius:28px}
+section{padding-block:clamp(56px,8vw,112px)}
+
+/* Kopfzeile */
+.kopfzeile{position:sticky;top:0;z-index:20;background:rgba(243,245,248,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--linie);padding-top:env(safe-area-inset-top,0px)}
+.kopfzeile>div{display:flex;align-items:center;gap:18px;min-height:64px;padding:0 max(28px,env(safe-area-inset-right,0px)) 0 max(28px,env(safe-area-inset-left,0px))}
+.marke{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;font-weight:600;font-size:19px;letter-spacing:-.01em}
+.marke.wort{font-weight:300;font-size:22px;letter-spacing:.16em}
+.links{display:flex;gap:4px;margin-left:auto}
+.links a,.unten a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:14.5px;font-weight:500;color:var(--leise);padding:0 14px;border-radius:99px}
+.links a:hover{color:var(--tinte)}
+.links a[aria-current="page"],.unten a[aria-current="page"]{color:var(--tinte);background:#fff}
+.unten{display:none}
+@media (max-width:820px){.kopfzeile>div{padding-left:16px;padding-right:16px}
+  .apps-nav{overflow-x:auto;scrollbar-width:none}.apps-nav a{padding:0 10px}
+  .mit-unten .links{display:none}
+  .mit-unten .unten{display:flex;justify-content:space-around;position:fixed;inset:auto 0 0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-top:1px solid var(--linie);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+  .unten a{font-size:13px;padding:0 10px}.unten a[aria-current="page"]{background:var(--bg)}
+  .mit-unten{padding-bottom:64px}}
+
+/* Startseite */
+.auftakt{text-align:center;display:grid;justify-items:center;gap:22px;padding-block:clamp(52px,7vw,100px) clamp(36px,4vw,56px)}
+.auftakt h1{max-width:980px}.auftakt p{max-width:560px;text-wrap:balance}
+.angebot{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding-block:0}
+.knoepfe{display:flex;flex-wrap:wrap;gap:12px}
+.fin{grid-column:1/-1;border-radius:32px;overflow:hidden;background:var(--blauflaeche);color:#fff;display:grid;grid-template-columns:1fr 1.5fr;gap:40px;padding:clamp(24px,4vw,52px) 0 0 clamp(24px,4vw,52px)}
+.fin .text,.ver .text{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.fin .text{padding-bottom:clamp(24px,4vw,52px)}
+.fin .status{color:#fff;background:rgba(10,20,60,.35)}
+.angebot h2{font-size:clamp(38px,4.4vw,60px)}
+.kopfreihe{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.bild{height:clamp(230px,34vw,460px);overflow:hidden;border-radius:18px 0 0 0;box-shadow:0 30px 80px -20px rgba(5,12,40,.7)}
+.bild img{display:block;height:122%;width:auto;max-width:none}
+.ver{grid-column:span 2;grid-row:span 2;border-radius:32px;padding:clamp(24px,3.4vw,44px) clamp(24px,3.4vw,44px) 0;display:flex;flex-direction:column}
+.ver .text p{max-width:440px}
+.haus{display:block;width:100%;height:clamp(170px,22vw,270px);margin-top:auto}
+.ver .haus{padding-top:20px}
+.plan{text-decoration:none;transition:transform .25s,border-color .25s;padding:28px;min-height:230px;display:flex;flex-direction:column;gap:8px}
+.plan .kopfreihe{justify-content:space-between;align-items:flex-start;margin-bottom:auto}
+.plan h2{font-size:26px}
+@media (max-width:900px){.angebot{grid-template-columns:1fr 1fr}.ver{grid-column:1/-1}.fin{grid-template-columns:1fr}}
+@media (max-width:560px){.angebot{grid-template-columns:1fr}}
+.schluss{background:var(--tinte);color:#fff;border-radius:32px;padding:clamp(32px,5vw,64px);display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+
+/* Zwei Spalten: Text und Bild */
+.paar{display:grid;grid-template-columns:1fr 1.05fr;gap:44px 72px;align-items:center}
+.paar .text{display:grid;gap:20px;justify-items:start}.paar .text>p{max-width:500px}
+@media (max-width:860px){.paar{grid-template-columns:minmax(0,1fr)}}
+.tafel{padding:clamp(18px,2.6vw,32px);box-shadow:0 24px 60px -32px rgba(20,22,26,.28)}
+.zeile{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--linie);font-size:16px}
+.zeile:first-child{border-top:0}.zeile b{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.gut{color:#167A4F}.offen{color:#C2412A}
+.hinweis{font-size:14px;color:var(--leise);padding-top:14px;border-top:1px solid var(--linie)}
+.kopplung{display:flex;align-items:center;gap:14px;margin-bottom:18px;font-size:14.5px;font-weight:600;color:#1F57E0}
+.kopplung i{flex:1;height:2px;background:var(--blau)}
+.haken{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.haken li{padding-left:28px;position:relative}
+.haken li::before{content:"";position:absolute;left:3px;top:.42em;width:12px;height:6px;border:solid var(--blau);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
+
+/* Imura Verwaltung: jede Seite für sich */
+.seite{display:none}
+.seite.an{display:block;animation:ein .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes ein{from{opacity:.001;transform:translateY(14px)}}
+@media (prefers-reduced-motion:reduce){.seite.an{animation:none}.btn,.weg,.plan{transition:none}}
+.kopftext{display:grid;gap:14px;max-width:760px;margin-bottom:44px}
+.wege{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media (max-width:900px){.wege{grid-template-columns:1fr 1fr}}@media (max-width:560px){.wege{grid-template-columns:1fr}}
+.weg{padding:28px;min-height:190px;display:flex;flex-direction:column;gap:8px;text-decoration:none;transition:transform .25s,border-color .25s}
+.weg:hover,.plan:hover{transform:translateY(-4px);border-color:#A9B4C8}
+.weg p{color:var(--leise)}.weg span{margin-top:auto;padding-top:14px;font-weight:600;color:#1F57E0}
+.zurueck{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:#1F57E0;text-decoration:none;margin-bottom:20px}
+.satz{background:#fff;border:2px solid var(--blau);border-radius:14px;padding:14px 18px;font-weight:500;font-size:18px}
+.saetze{display:grid;gap:22px}.saetze p{padding:8px 18px 0;color:var(--leise);font-size:15.5px}
+.schritte{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px;counter-reset:s}
+.schritte li{counter-increment:s;border-radius:16px;padding:18px;background:#EAF0FF;font-weight:600;font-size:18px}
+.schritte li::before{content:counter(s);display:block;font-size:14px;font-weight:500;margin-bottom:22px}
+.schritte li:last-child{background:var(--tinte);color:#fff}
+.portal{background:var(--blauflaeche);border-radius:32px;padding:clamp(28px,5vw,64px);display:grid;place-items:center}
+.telefon{width:100%;max-width:320px;background:#fff;border-radius:28px;padding:24px;display:grid;gap:10px}
+.telefon div{background:var(--bg);border-radius:14px;padding:14px 16px;font-weight:600;font-size:16px}
+.telefon small{display:block;font-weight:400;font-size:14.5px;color:var(--leise)}
+
+.fuss{border-top:1px solid var(--linie);font-size:14.5px;color:var(--leise)}
+.fuss .w{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;justify-content:space-between;padding-top:28px;padding-bottom:28px}
+.fuss nav{display:flex;flex-wrap:wrap;gap:0 24px}
+.fuss nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.fuss a:hover{color:var(--tinte)}
+
+/* Ablauf (Imura Portal) und Seiten für geplante Apps */
+.ablauf{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:28px 40px;counter-reset:a}
+.ablauf li{counter-increment:a;display:grid;gap:8px;align-content:start}
+.ablauf li::before{content:counter(a);width:44px;height:44px;border-radius:14px;background:var(--tinte);color:#fff;display:grid;place-items:center;font-weight:700;margin-bottom:10px}
+@media (max-width:760px){.ablauf{grid-template-columns:1fr}}
+.vorhaben{padding:28px;display:grid;gap:8px;align-content:start}
+.stapel{position:relative;width:min(100%,440px);aspect-ratio:1.5;margin:28px auto}
+.stapel>*{position:absolute;inset:0;border-radius:28px;border:1px solid var(--linie);background:#fff}
+.stapel i:first-child{background:var(--blau);border:0;transform:rotate(7deg)}
+.stapel i{background:#DCE6FF;transform:rotate(-4deg)}
+.stapel div{padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 24px 60px -32px rgba(20,22,26,.35)}
+.stapel b{font-size:clamp(24px,3vw,34px);line-height:1.15;letter-spacing:-.02em}
+.stapel small{font-size:14.5px;color:var(--leise)}
